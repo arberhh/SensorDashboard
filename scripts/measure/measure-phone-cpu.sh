@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: measure-phone-cpu.sh <rn|exact> <run#> <results.csv>
+# usage: measure-phone-cpu.sh <rn|exact|nitro> <run#> <results.csv>
 # One measured run of one app on a physical iPhone over USB: relaunch it, then
 # record Instruments' Activity Monitor through 20s idle, 16 swipes that move
 # nothing (the tool's own cost) and the same 16 swipes as measure-phone.sh.
@@ -16,7 +16,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 case $APP in
   rn) ID=com.arberhh.sensordashboard; PROCESS="SensorDashboard" ;;
   exact) ID=com.arberhh.sensordashboard.exact; PROCESS="Exact SensorDashboard" ;;
-  *) echo "rn or exact" >&2; exit 1 ;;
+  nitro) ID=com.arberhh.sensordashboard.nitro; PROCESS="NitroUI" ;;
+  *) echo "rn, exact or nitro" >&2; exit 1 ;;
 esac
 
 ad() { agent-device "$@" --session sensor-measure --platform ios --udid "$PHONE" --json; }
