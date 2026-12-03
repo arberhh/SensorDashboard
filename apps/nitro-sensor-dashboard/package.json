@@ -12,15 +12,21 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "nitro-ui-core": "0.3.0",
-    "nitro-ui-renderer": "0.3.0",
-    "nitro-ui-navigation": "0.3.0",
-    "nitro-ui-glass": "0.3.0",
+    "nitro-networking": "0.3.0",
     "nitro-ui-cli": "0.3.0",
-    "react": "19.3.0"
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-glass": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "react": "19.3.0",
+    "sensor-core": "file:../../packages/sensor-core",
+    "sensor-react": "file:../../packages/sensor-react"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
     "typescript": "7.0.2"
+  },
+  "patchedDependencies": {
+    "nitro-ui-bundler@0.3.0": "patches/nitro-ui-bundler.patch"
   }
 }
