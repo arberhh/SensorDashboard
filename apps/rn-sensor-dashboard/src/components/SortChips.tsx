@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme } from "sensor-react";
+import { SORT_DIRECTIONS, SORT_FIELDS, theme } from "sensor-react";
 import type { ActiveSort, SortDirection, SortField } from "sensor-core";
 
 type ChipProps = {
@@ -36,15 +36,6 @@ export function ChipGroup({ label, children }: { label: string; children: React.
     </View>
   );
 }
-
-const SORT_FIELDS: { field: SortField; label: string }[] = [
-  { field: "trend", label: "TREND" },
-  { field: "name", label: "NAME" },
-];
-const SORT_DIRECTIONS: { direction: SortDirection; label: string }[] = [
-  { direction: "asc", label: "Asc ↑" },
-  { direction: "desc", label: "Desc ↓" },
-];
 
 type SortGroupsProps = {
   activeSort: ActiveSort;
