@@ -9,7 +9,6 @@
     "postinstall": "nitro-ui prepare",
     "start": "nitro-ui start",
     "ios": "nitro-ui ios",
-    "android": "nitro-ui android",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
