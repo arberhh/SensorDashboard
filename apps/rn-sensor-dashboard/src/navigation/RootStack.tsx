@@ -6,8 +6,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import theme from "@/theme";
-import { SensorFeedProvider } from "@/context/SensorFeedContext";
+import { SensorFeedProvider, theme } from "sensor-react";
+import { openFeedSocket } from "@/feedSocket";
 import SensorFeedModeToggle from "@/components/SensorFeedModeToggle";
 import HomeScreen from "@/screens/HomeScreen";
 import SensorDetailScreen from "@/screens/SensorDetailScreen";
@@ -23,7 +23,7 @@ function RootStack() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" />
-      <SensorFeedProvider>
+      <SensorFeedProvider openSocket={openFeedSocket}>
         <NavigationContainer>
           <Stack.Navigator
             screenOptions={{

@@ -5,7 +5,7 @@
 import { act, renderHook } from "@testing-library/react-native";
 
 import { initialSensors } from "sensor-core";
-import { useLocalSensorFeed } from "@/hooks/useLocalSensorFeed";
+import { useLocalSensorFeed } from "sensor-react";
 
 describe("useLocalSensorFeed", () => {
   afterEach(() => {

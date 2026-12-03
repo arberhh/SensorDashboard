@@ -24,7 +24,8 @@
     "react-native": "0.87.0",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-screens": "^4.27.0",
-    "sensor-core": "file:../../packages/sensor-core"
+    "sensor-core": "file:../../packages/sensor-core",
+    "sensor-react": "file:../../packages/sensor-react"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

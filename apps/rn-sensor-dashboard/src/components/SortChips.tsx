@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import theme from "@/theme";
+import { theme } from "sensor-react";
 import type { ActiveSort, SortDirection, SortField } from "sensor-core";
 
 type ChipProps = {

@@ -2,7 +2,7 @@
  * @format
  */
 
-import { formatDeviation, getLocationIcon, getTypeStyle } from "@/utils/sensorDisplay";
+import { formatDeviation, getLocationIcon, getTypeStyle } from "sensor-react";
 
 describe("getLocationIcon", () => {
   test.each([
