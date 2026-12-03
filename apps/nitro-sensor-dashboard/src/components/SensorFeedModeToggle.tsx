@@ -1,6 +1,6 @@
 import { Text, View } from "nitro-ui-renderer";
 
-import { useSensorFeedContext } from "../context/SensorFeedContext";
+import { useSensorFeedContext } from "sensor-react";
 import { useTap } from "../hooks/useTap";
 import theme from "../theme";
 

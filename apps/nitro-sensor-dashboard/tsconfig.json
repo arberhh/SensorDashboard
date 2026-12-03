@@ -1,4 +1,7 @@
 {
   "extends": "nitro-ui-cli/tsconfig.json",
+  // sensor-react is linked from packages/ and imports react. Without this tsc
+  // follows the link and looks for react beside the package, not here.
+  "compilerOptions": { "preserveSymlinks": true },
   "include": ["src"]
 }

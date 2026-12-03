@@ -12,8 +12,13 @@ import {
 
 import Header from "../components/Header";
 import { SortGroups } from "../components/SortChips";
-import { useSensorFeedContext } from "../context/SensorFeedContext";
-import { useSensorSort } from "../hooks/useSensorSort";
+import {
+  formatDeviation,
+  getLocationIcon,
+  getTypeStyle,
+  useSensorFeedContext,
+  useSensorSort,
+} from "sensor-react";
 import type { RootStackNavigation, RootStackParamList } from "../navigation/routes";
 import theme from "../theme";
 import {
@@ -23,7 +28,6 @@ import {
   type SortDirection,
   type SortField,
 } from "sensor-core";
-import { formatDeviation, getLocationIcon, getTypeStyle } from "../utils/sensorDisplay";
 
 type SensorDetailScreenProps = { route: { params: RootStackParamList["SensorDetail"] } };
 

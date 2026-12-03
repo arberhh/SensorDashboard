@@ -5,7 +5,7 @@ import { useTap } from "../hooks/useTap";
 import type { RootStackNavigation } from "../navigation/routes";
 import theme from "../theme";
 import type { Sensor } from "sensor-core";
-import { formatDeviation, getLocationIcon } from "../utils/sensorDisplay";
+import { formatDeviation, getLocationIcon } from "sensor-react";
 
 function SensorRow({ sensor }: { sensor: Sensor }) {
   const navigation = useNavigation<RootStackNavigation>();

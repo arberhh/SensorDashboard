@@ -10,8 +10,7 @@ import {
 import Header from "../components/Header";
 import SensorRow from "../components/SensorRow";
 import { Chip, ChipGroup, SortGroups } from "../components/SortChips";
-import { useSensorFeedContext } from "../context/SensorFeedContext";
-import { useSensorSort } from "../hooks/useSensorSort";
+import { useSensorFeedContext, useSensorSort } from "sensor-react";
 import theme from "../theme";
 import { filterSensorsByType, type Sensor, type TypeFilter } from "sensor-core";
 

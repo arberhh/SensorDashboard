@@ -37,14 +37,15 @@ retries every 5s, as the RN app does.
 | Part | How |
 | --- | --- |
 | Seed, types, filter, sort, reading maths | imported from `sensor-core` |
-| `useLocalSensorFeed`, `useSensorSort`, `useSensorFeed`, `SensorFeedContext`, `types/feed`, `utils/sensorDisplay` | copied unchanged, apart from import paths |
-| `theme` | copied, plus two tokens NitroUI needs (`cardShadow`, `borderWidths`) |
-| `useBackendSensorFeed` | same logic on NitroUI's `WebSocket` (`nitro-networking`), which has listeners instead of `onmessage` and `onclose` |
+| Feed hooks and context, `useSensorSort`, theme tokens, display helpers | imported from `sensor-react` |
+| Two tokens only NitroUI needs (`cardShadow`, `borderWidths`) | added in `src/theme.ts` |
+| The backend socket | `src/feedSocket.ts`, on NitroUI's `WebSocket` (`nitro-networking`), which has listeners instead of `onmessage` and `onclose` |
 
-The copies are copies because NitroUI 0.3.0's bundler resolves a linked package from its real
-folder, where `react` can't be found. `sensor-core` works because it imports nothing. Bundler
-plugins that could fix this are documented on NitroUI's main branch but not released. Until
-then a change to one copy goes into the other; the tests for these files run in the RN app.
+`patches/nitro-ui-bundler.patch` adds `symlinks: false` to the bundler's two resolve
+blocks. Without it the bundler follows the link to `packages/sensor-react` and looks for
+`react` there, where there is no `node_modules`. `bun install` applies it. Drop it once NitroUI
+releases its bundler plugins (documented on its main branch) or resolves this itself. tsc
+needs the same, `preserveSymlinks` in `tsconfig.json`.
 
 ## Mapping
 
