@@ -7,8 +7,8 @@ other. Assume the reader knows the stack: explain the why of a choice, not the b
 ## Layout
 
 - `apps/<stack>-sensor-dashboard`: one build per stack, each with its own toolchain, README and
-  checks. Run a build's commands from its folder. Today: `rn` (bare React Native) and `exact`
-  (Expo Exact).
+  checks. Run a build's commands from its folder. Today: `rn` (bare React Native), `exact`
+  (Expo Exact) and `nitro` (NitroUI).
 - `packages/sensor-core`: the seed data (`sensor_readings.json`), the `Sensor` type and the pure
   logic (`sensorList`, `sensorReadings`, `sensorSnapshot`). Builds import it, so they can't drift.
 - `server/`: the Rust backend every build follows in LIVE mode (`cargo run`, port 3000).
@@ -93,7 +93,8 @@ checklist are in the `commit-convention`, `label-pr` and `verify-pr-testplan` sk
 
 - Measurements so far are on an iPhone 17 Pro, simulator and phone. Pass your own with
   `SIM_UDID` and `PHONE_UDID`.
-- The measurement runner is a sideloaded app too, so it takes one of a free account's slots.
+- The measurement runner is a sideloaded app too, so it takes one of a free account's three
+  slots. Two builds fit beside it; `APPS` in `scripts/measure/run.sh` picks them.
 
 ## The React Native build (`apps/rn-sensor-dashboard`)
 
@@ -140,6 +141,26 @@ and the pinned Exact commit.
   file to the package run `bun install` here, because bun links it file by file.
 - `bun exact.mjs update` writes its own `AGENTS.md` and `CLAUDE.md` into the app. They are
   gitignored, because this file is the only one.
+
+## The NitroUI build (`apps/nitro-sensor-dashboard`)
+
+NitroUI 0.3.0 (Margelo): React and TypeScript on its own renderer, not React Native. Bun, no
+Metro. See its README for setup, run and the list of differences.
+
+- The SDK's own guides are in `node_modules/nitro-ui-cli/skills`. The package READMEs and
+  types in `node_modules/nitro-ui-*` are the reference, because the SDK changes between
+  releases.
+- `src/hooks`, `src/context`, `src/types`, `src/theme` and `src/utils` are copies of the RN
+  app's files (only `useBackendSensorFeed` and two theme tokens differ). NitroUI's bundler
+  can't resolve `react` from a package outside the app, so they can't be shared yet. A change
+  to one copy goes into the other.
+- No `react-native` imports: `layout` holds geometry, `style` drawing, text props are on
+  `Text`, and a tap is a `TapGestureRecognizer` (`src/hooks/useTap.ts`).
+- A list reads a `ListDataSource`: call `replaceData` once per change, with the sensor id as
+  the key.
+- `ios/` and `android/` are committed and hand-edited; `.nitro/` is generated.
+- Checks: `bun run typecheck`. After changing dependencies, `bun install` (it runs
+  `nitro-ui prepare`).
 
 ## The server (`server/`)
 

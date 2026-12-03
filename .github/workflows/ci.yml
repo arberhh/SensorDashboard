@@ -70,6 +70,30 @@ jobs:
       - name: Dead code / unused exports / unused deps
         run: npm run deadcode
 
+  # The NitroUI app in apps/nitro-sensor-dashboard. Its lint and tests are
+  # not set up yet; the logic it shares is tested in the RN job above.
+  nitro:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/nitro-sensor-dashboard
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      # The postinstall prepares the native projects, which a type check
+      # does not need.
+      - name: Install dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Type check
+        run: bun run typecheck
+
   # The Rust backend in server/. Independent of the Node checks above, so
   # it runs in parallel.
   server:
