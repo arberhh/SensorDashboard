@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import {
   createListDataSource,
@@ -16,19 +16,15 @@ import {
   formatDeviation,
   getLocationIcon,
   getTypeStyle,
-  useSensorFeedContext,
-  useSensorSort,
+  noSimilarSensorsText,
+  sensorDetailRows,
+  sensorNotFoundText,
+  useSensorDetail,
 } from "sensor-react";
 import type { RootStackNavigation, RootStackParamList } from "../navigation/routes";
 import { createStyles, text } from "../styles";
 import theme from "../theme";
-import {
-  filterSimilarSensors,
-  type ActiveSort,
-  type Sensor,
-  type SortDirection,
-  type SortField,
-} from "sensor-core";
+import type { ActiveSort, Sensor, SortDirection, SortField } from "sensor-core";
 
 type SensorDetailScreenProps = { route: { params: RootStackParamList["SensorDetail"] } };
 
@@ -57,6 +53,7 @@ function DetailRow({ label, value, last }: { label: string; value: string; last?
 
 function SummaryRow({ sensor, similarCount, activeSort, onPressSort }: Summary) {
   const typeStyle = getTypeStyle(sensor.type);
+  const detailRows = sensorDetailRows(sensor);
 
   return (
     <View>
@@ -95,10 +92,14 @@ function SummaryRow({ sensor, similarCount, activeSort, onPressSort }: Summary) 
 
       <View {...styles.detailsCard}>
         <Text {...text.title}>Sensor Details</Text>
-        <DetailRow label="Sensor ID" value={sensor.sensorId} />
-        <DetailRow label="Type" value={typeStyle.label} />
-        <DetailRow label="Unit" value={sensor.unit} />
-        <DetailRow label="Deviation" value={formatDeviation(sensor.deviationPercent)} last />
+        {detailRows.map(({ label, value }, index) => (
+          <DetailRow
+            key={label}
+            label={label}
+            value={value}
+            last={index === detailRows.length - 1}
+          />
+        ))}
       </View>
 
       <View {...styles.similarHeaderRow}>
@@ -166,14 +167,7 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
   const { sensorId } = route.params;
   const navigation = useNavigation<RootStackNavigation>();
   const insets = useSafeAreaInsets();
-  const { sensors } = useSensorFeedContext();
-  const sensor = sensors.find((s) => s.id === sensorId);
-  const others = useMemo(
-    () => (sensor ? filterSimilarSensors(sensors, sensor) : []),
-    [sensors, sensor],
-  );
-  // Same sort as the home screen, over the similar sensors only.
-  const { activeSort, ordered: similarSensors, pressSort } = useSensorSort(others);
+  const { sensor, similarSensors, activeSort, pressSort } = useSensorDetail(sensorId);
   const [rows] = useState(createDetailRows);
 
   useLayoutEffect(() => {
@@ -189,8 +183,7 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
       items.push({ type: "sensor", key: `${similar.id}`, data: similar });
     }
     if (similarSensors.length === 0) {
-      const label = getTypeStyle(sensor.type).label.toLowerCase();
-      items.push({ type: "empty", key: "empty", data: `No other ${label} sensors` });
+      items.push({ type: "empty", key: "empty", data: noSimilarSensorsText(sensor) });
     }
     rows.replaceData(items);
   });
@@ -217,7 +210,7 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
           </Text>
           <Text {...text.heading}>Sensor not found</Text>
           <Text {...text.body} textAlign="center">
-            {`No sensor with ID ${sensorId} exists in the current dataset.`}
+            {sensorNotFoundText(sensorId)}
           </Text>
         </View>
       )}

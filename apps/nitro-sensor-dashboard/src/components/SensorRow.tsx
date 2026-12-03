@@ -6,14 +6,12 @@ import type { RootStackNavigation } from "../navigation/routes";
 import { createStyles, text } from "../styles";
 import theme from "../theme";
 import type { Sensor } from "sensor-core";
-import { formatDeviation, getLocationIcon } from "sensor-react";
+import { formatDeviation, getLocationIcon, getTypeStyle } from "sensor-react";
 
 function SensorRow({ sensor }: { sensor: Sensor }) {
   const navigation = useNavigation<RootStackNavigation>();
   const tap = useTap(() => navigation.push("SensorDetail", { sensorId: sensor.id }));
-  const readingColor =
-    sensor.type === "temperature" ? theme.colors.temperature : theme.colors.humidity;
-  const readingIcon = sensor.type === "temperature" ? "🌡️" : "💧";
+  const typeStyle = getTypeStyle(sensor.type);
 
   return (
     <View {...styles.cell}>
@@ -26,8 +24,8 @@ function SensorRow({ sensor }: { sensor: Sensor }) {
         </View>
         <View {...styles.statsRow}>
           <View {...styles.stat}>
-            <Text {...text.label}>{`${readingIcon} READING`}</Text>
-            <Text {...text.valueStrong} color={readingColor}>
+            <Text {...text.label}>{`${typeStyle.icon} READING`}</Text>
+            <Text {...text.valueStrong} color={typeStyle.color}>
               {`${sensor.currentReading}${sensor.unit}`}
             </Text>
           </View>
