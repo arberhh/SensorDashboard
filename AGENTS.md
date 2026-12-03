@@ -12,7 +12,8 @@ other. Assume the reader knows the stack: explain the why of a choice, not the b
 - `packages/sensor-core`: the seed data (`sensor_readings.json`), the `Sensor` type and the pure
   logic (`sensorList`, `sensorReadings`, `sensorSnapshot`). Builds import it, so they can't drift.
 - `packages/sensor-react`: what the React builds share on top of that: the feed hooks and
-  context, `useSensorSort`, the theme tokens and the display helpers. It imports `react`, so
+  context, `useSensorSort`, the screens' logic and texts (`sensorScreens.ts`), the theme
+  tokens and the display helpers. A React build writes only its views. It imports `react`, so
   it is not for a build without React (Exact), and `sensor-core` stays free of it.
 - `server/`: the Rust backend every build follows in LIVE mode (`cargo run`, port 3000).
 - `scripts/measure`: measures the builds the same way, from outside the app. Results and charts
