@@ -166,7 +166,8 @@ Metro. See its README for setup, run and the list of differences.
   `Text`, and a tap is a `TapGestureRecognizer` (`src/hooks/useTap.ts`).
 - A list reads a `ListDataSource`: call `replaceData` once per change, with the sensor id as
   the key.
-- `ios/` and `android/` are committed and hand-edited; `.nitro/` is generated.
+- `ios/` is committed and hand-edited: the CLI can't recreate it. There is no `android/`
+  project yet. `.nitro/` is generated.
 - Checks: `bun run typecheck`. After changing dependencies, `bun install` (it runs
   `nitro-ui prepare` and applies the patch).
 
