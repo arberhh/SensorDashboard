@@ -20,6 +20,7 @@ import {
   useSensorSort,
 } from "sensor-react";
 import type { RootStackNavigation, RootStackParamList } from "../navigation/routes";
+import { createStyles, text } from "../styles";
 import theme from "../theme";
 import {
   filterSimilarSensors,
@@ -44,27 +45,12 @@ type Rows = { summary: Summary; sensor: Sensor; empty: string };
 function DetailRow({ label, value, last }: { label: string; value: string; last?: boolean }) {
   return (
     <>
-      <View
-        layout={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingVertical: theme.spacing.m,
-        }}
-      >
-        <Text color={theme.colors.textMuted} fontSize={theme.fontSizes.m}>
-          {label}
-        </Text>
-        <Text color={theme.colors.text} fontSize={theme.fontSizes.m} fontWeight="semibold">
-          {value}
-        </Text>
+      <View {...styles.detailRow}>
+        <Text {...text.body}>{label}</Text>
+        <Text {...text.value}>{value}</Text>
       </View>
       {/* A view has one border width for all sides, so the bottom line is its own view. */}
-      {last ? null : (
-        <View
-          layout={{ height: theme.borderWidths.separator }}
-          style={{ background: theme.colors.border }}
-        />
-      )}
+      {last ? null : <View {...styles.separator} />}
     </>
   );
 }
@@ -74,109 +60,53 @@ function SummaryRow({ sensor, similarCount, activeSort, onPressSort }: Summary) 
 
   return (
     <View>
-      <View
-        layout={{ margin: theme.spacing.sm, padding: theme.spacing.l }}
-        style={{
-          background: theme.colors.surface,
-          boxShadow: [{ blurRadius: 8, color: theme.colors.cardShadow, offsetX: 0, offsetY: 4 }],
-          cornerRadius: theme.radii.l,
-        }}
-      >
-        <View
-          layout={{
-            alignItems: "flex-start",
-            flexDirection: "row",
-            gap: theme.spacing.m,
-            marginBottom: theme.spacing.l,
-          }}
-        >
-          <Text fontSize={theme.fontSizes.display}>{getLocationIcon(sensor.name)}</Text>
-          <View layout={{ flex: 1, gap: theme.spacing.xs }}>
-            <Text color={theme.colors.text} fontSize={theme.fontSizes.xl} fontWeight="bold">
-              {sensor.name}
-            </Text>
+      <View {...styles.heroCard}>
+        <View {...styles.headerRow}>
+          <Text {...text.iconLarge}>{getLocationIcon(sensor.name)}</Text>
+          <View {...styles.headerTitle}>
+            <Text {...text.heading}>{sensor.name}</Text>
             <View
-              layout={{
-                alignSelf: "flex-start",
-                paddingHorizontal: theme.spacing.sm,
-                paddingVertical: theme.spacing.xs,
-              }}
+              layout={styles.typeBadge.layout}
               style={{ background: typeStyle.tint, cornerRadius: theme.radii.pill }}
             >
-              <Text color={typeStyle.color} fontSize={theme.fontSizes.sm} fontWeight="bold">
+              <Text {...text.pill} color={typeStyle.color}>
                 {`${typeStyle.icon} ${typeStyle.label}`}
               </Text>
             </View>
           </View>
         </View>
 
-        <View layout={{ gap: theme.spacing.xs }}>
-          <Text color={theme.colors.textMuted} fontSize={theme.fontSizes.sm} fontWeight="bold">
-            CURRENT READING
-          </Text>
+        <View {...styles.readingBlock}>
+          <Text {...text.label}>CURRENT READING</Text>
           {/* Text can't nest, so the smaller unit is a second Text on the same baseline. */}
-          <View layout={{ alignItems: "baseline", flexDirection: "row" }}>
+          <View {...styles.readingRow}>
             <Text color={typeStyle.color} fontSize={theme.fontSizes.display} fontWeight="bold">
               {`${sensor.currentReading}`}
             </Text>
-            <Text color={typeStyle.color} fontSize={theme.fontSizes.xl} fontWeight="bold">
+            <Text {...text.heading} color={typeStyle.color}>
               {sensor.unit}
             </Text>
           </View>
-          <Text
-            color={theme.colors.textMuted}
-            fontSize={theme.fontSizes.m}
-            fontWeight="semibold"
-            layout={{ marginTop: theme.spacing.xs }}
-          >
+          <Text {...text.bodyStrong} {...styles.deviation}>
             {`${formatDeviation(sensor.deviationPercent)} deviation`}
           </Text>
         </View>
       </View>
 
-      <View
-        layout={{
-          marginHorizontal: theme.spacing.sm,
-          marginTop: theme.spacing.m,
-          padding: theme.spacing.l,
-        }}
-        style={{ background: theme.colors.surface, cornerRadius: theme.radii.l }}
-      >
-        <Text color={theme.colors.text} fontSize={theme.fontSizes.l} fontWeight="bold">
-          Sensor Details
-        </Text>
+      <View {...styles.detailsCard}>
+        <Text {...text.title}>Sensor Details</Text>
         <DetailRow label="Sensor ID" value={sensor.sensorId} />
         <DetailRow label="Type" value={typeStyle.label} />
         <DetailRow label="Unit" value={sensor.unit} />
         <DetailRow label="Deviation" value={formatDeviation(sensor.deviationPercent)} last />
       </View>
 
-      <View
-        layout={{
-          alignItems: "center",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          marginHorizontal: theme.spacing.sm,
-          marginTop: theme.spacing.l,
-        }}
-      >
-        <Text color={theme.colors.text} fontSize={theme.fontSizes.l} fontWeight="bold">
-          Similar Sensors
-        </Text>
-        <Text color={theme.colors.textMuted} fontSize={theme.fontSizes.m} fontWeight="semibold">
-          {`${similarCount}`}
-        </Text>
+      <View {...styles.similarHeaderRow}>
+        <Text {...text.title}>Similar Sensors</Text>
+        <Text {...text.bodyStrong}>{`${similarCount}`}</Text>
       </View>
 
-      <View
-        layout={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: theme.spacing.m,
-          marginHorizontal: theme.spacing.sm,
-          marginTop: theme.spacing.sm,
-        }}
-      >
+      <View {...styles.sortBar}>
         <SortGroups activeSort={activeSort} onPress={onPressSort} />
       </View>
     </View>
@@ -189,39 +119,20 @@ function SimilarSensorRow({ sensor }: { sensor: Sensor }) {
   const typeStyle = getTypeStyle(sensor.type);
 
   return (
-    <View layout={{ paddingHorizontal: theme.spacing.sm, paddingTop: theme.spacing.sm }}>
-      <View
-        layout={{
-          alignItems: "center",
-          flexDirection: "row",
-          gap: theme.spacing.sm,
-          padding: theme.spacing.m,
-        }}
-        style={{ background: theme.colors.surface, cornerRadius: theme.radii.m }}
-      >
-        <Text fontSize={theme.fontSizes.xl}>{getLocationIcon(sensor.name)}</Text>
-        <View layout={{ flex: 1, gap: theme.spacing.xs }}>
-          <Text
-            color={theme.colors.text}
-            fontSize={theme.fontSizes.m}
-            fontWeight="semibold"
-            numberOfLines={1}
-          >
+    <View {...styles.similarCell}>
+      <View {...styles.similarCard}>
+        <Text {...text.icon}>{getLocationIcon(sensor.name)}</Text>
+        <View {...styles.similarName}>
+          <Text {...text.value} numberOfLines={1}>
             {sensor.name}
           </Text>
-          <Text color={theme.colors.textMuted} fontSize={theme.fontSizes.sm}>
-            {sensor.sensorId}
-          </Text>
+          <Text {...text.caption}>{sensor.sensorId}</Text>
         </View>
-        <View layout={{ alignItems: "flex-end" }}>
-          <Text color={typeStyle.color} fontSize={theme.fontSizes.m} fontWeight="bold">
+        <View {...styles.similarStats}>
+          <Text {...text.valueStrong} color={typeStyle.color}>
             {`${sensor.currentReading}${sensor.unit}`}
           </Text>
-          <Text
-            color={theme.colors.textMuted}
-            fontSize={theme.fontSizes.sm}
-            layout={{ marginTop: theme.spacing.xs }}
-          >
+          <Text {...text.caption} {...styles.similarDeviation}>
             {formatDeviation(sensor.deviationPercent)}
           </Text>
         </View>
@@ -234,12 +145,7 @@ const renderers: ListRenderers<Rows> = {
   summary: ({ item }) => <SummaryRow {...item.data} />,
   sensor: ({ item }) => <SimilarSensorRow sensor={item.data} />,
   empty: ({ item }) => (
-    <Text
-      color={theme.colors.textMuted}
-      fontSize={theme.fontSizes.m}
-      layout={{ padding: theme.spacing.l }}
-      textAlign="center"
-    >
+    <Text {...text.body} {...styles.empty} textAlign="center">
       {item.data}
     </Text>
   ),
@@ -290,7 +196,7 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
   });
 
   return (
-    <View layout={{ flex: 1 }} style={{ background: theme.colors.background }}>
+    <View {...styles.container}>
       <Header title="" onBack={() => navigation.goBack()} />
       {sensor ? (
         <List
@@ -301,26 +207,16 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
           }}
           dataSource={rows}
           estimatedItemSize={80}
-          layout={{ flex: 1 }}
+          layout={styles.list.layout}
           renderers={renderers}
         />
       ) : (
-        <View
-          layout={{
-            alignItems: "center",
-            flex: 1,
-            gap: theme.spacing.xs,
-            justifyContent: "center",
-            padding: theme.spacing.l,
-          }}
-        >
-          <Text fontSize={theme.fontSizes.display} layout={{ marginBottom: theme.spacing.sm }}>
+        <View {...styles.notFound}>
+          <Text {...text.iconLarge} {...styles.notFoundIcon}>
             🔍
           </Text>
-          <Text color={theme.colors.text} fontSize={theme.fontSizes.xl} fontWeight="bold">
-            Sensor not found
-          </Text>
-          <Text color={theme.colors.textMuted} fontSize={theme.fontSizes.m} textAlign="center">
+          <Text {...text.heading}>Sensor not found</Text>
+          <Text {...text.body} textAlign="center">
             {`No sensor with ID ${sensorId} exists in the current dataset.`}
           </Text>
         </View>
@@ -328,5 +224,123 @@ function SensorDetailScreen({ route }: SensorDetailScreenProps) {
     </View>
   );
 }
+
+const styles = createStyles({
+  container: {
+    layout: { flex: 1 },
+    style: { background: theme.colors.background },
+  },
+  detailRow: {
+    layout: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      paddingVertical: theme.spacing.m,
+    },
+  },
+  detailsCard: {
+    layout: {
+      marginHorizontal: theme.spacing.sm,
+      marginTop: theme.spacing.m,
+      padding: theme.spacing.l,
+    },
+    style: { background: theme.colors.surface, cornerRadius: theme.radii.l },
+  },
+  deviation: {
+    layout: { marginTop: theme.spacing.xs },
+  },
+  empty: {
+    layout: { padding: theme.spacing.l },
+  },
+  headerRow: {
+    layout: {
+      alignItems: "flex-start",
+      flexDirection: "row",
+      gap: theme.spacing.m,
+      marginBottom: theme.spacing.l,
+    },
+  },
+  headerTitle: {
+    layout: { flex: 1, gap: theme.spacing.xs },
+  },
+  heroCard: {
+    layout: { margin: theme.spacing.sm, padding: theme.spacing.l },
+    style: {
+      background: theme.colors.surface,
+      boxShadow: [{ blurRadius: 8, color: theme.colors.cardShadow, offsetX: 0, offsetY: 4 }],
+      cornerRadius: theme.radii.l,
+    },
+  },
+  list: {
+    layout: { flex: 1 },
+  },
+  notFound: {
+    layout: {
+      alignItems: "center",
+      flex: 1,
+      gap: theme.spacing.xs,
+      justifyContent: "center",
+      padding: theme.spacing.l,
+    },
+  },
+  notFoundIcon: {
+    layout: { marginBottom: theme.spacing.sm },
+  },
+  readingBlock: {
+    layout: { gap: theme.spacing.xs },
+  },
+  readingRow: {
+    layout: { alignItems: "baseline", flexDirection: "row" },
+  },
+  separator: {
+    layout: { height: theme.borderWidths.separator },
+    style: { background: theme.colors.border },
+  },
+  similarCard: {
+    layout: {
+      alignItems: "center",
+      flexDirection: "row",
+      gap: theme.spacing.sm,
+      padding: theme.spacing.m,
+    },
+    style: { background: theme.colors.surface, cornerRadius: theme.radii.m },
+  },
+  similarCell: {
+    layout: { paddingHorizontal: theme.spacing.sm, paddingTop: theme.spacing.sm },
+  },
+  similarDeviation: {
+    layout: { marginTop: theme.spacing.xs },
+  },
+  similarHeaderRow: {
+    layout: {
+      alignItems: "center",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginHorizontal: theme.spacing.sm,
+      marginTop: theme.spacing.l,
+    },
+  },
+  similarName: {
+    layout: { flex: 1, gap: theme.spacing.xs },
+  },
+  similarStats: {
+    layout: { alignItems: "flex-end" },
+  },
+  sortBar: {
+    layout: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: theme.spacing.m,
+      marginHorizontal: theme.spacing.sm,
+      marginTop: theme.spacing.sm,
+    },
+  },
+  typeBadge: {
+    layout: {
+      alignSelf: "flex-start",
+      paddingHorizontal: theme.spacing.sm,
+      paddingVertical: theme.spacing.xs,
+    },
+  },
+});
 
 export default SensorDetailScreen;
