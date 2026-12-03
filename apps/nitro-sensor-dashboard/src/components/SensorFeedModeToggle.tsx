@@ -3,13 +3,7 @@ import { Text, View } from "nitro-ui-renderer";
 import { useTap } from "../hooks/useTap";
 import { createStyles, text } from "../styles";
 import theme from "../theme";
-import { useSensorFeedContext } from "sensor-react";
-
-const STATUS_COLORS = {
-  connected: theme.colors.statusConnected,
-  connecting: theme.colors.statusConnecting,
-  error: theme.colors.statusOffline,
-};
+import { STATUS_COLORS, useSensorFeedContext } from "sensor-react";
 
 // Header-right pill: current mode + connection status dot. Tapping switches
 // between the local simulation and the backend feed.
