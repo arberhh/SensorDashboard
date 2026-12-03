@@ -1,7 +1,8 @@
 #!/bin/bash
 # usage: run.sh [runs] [out-dir]   (default: 3 runs, measure-output/)
 # Alternates the apps so drift on the machine (heat, background work) lands
-# on both, then prints the per-app medians.
+# on all of them, then prints the per-app medians.
+# APPS picks the builds, e.g. APPS="rn nitro" (default: all three).
 set -euo pipefail
 RUNS=${1:-3}; DIR=${2:-measure-output}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -18,7 +19,7 @@ esac
 mkdir -p "$DIR"
 OUT=$DIR/results-${TARGET:-simulator}-$(date +%Y%m%d-%H%M%S).csv
 for run in $(seq 1 "$RUNS"); do
-  for app in rn exact; do
+  for app in ${APPS:-rn exact nitro}; do
     "$HERE/$MEASURE" "$app" "$run" "$OUT"
   done
 done

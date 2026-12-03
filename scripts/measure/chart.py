@@ -21,10 +21,10 @@ ALL_METRICS = {
     "longest_hitch_ms": ("Longest hitch", "ms", 1),
     "fps_max": ("Peak frames per second (higher is better)", "fps", 0),
 }
-APPS = {"rn": "RN", "exact": "Exact"}
+ALL_APPS = {"rn": "RN", "exact": "Exact", "nitro": "Nitro"}
 
 COLUMNS = 2
-PANEL_W, PANEL_H = 400, 112
+PANEL_W = 400
 LABEL_W, PLOT_W = 48, 220
 BAR_H, BAR_GAP = 18, 8
 MARGIN, HEADER_H = 24, 64
@@ -32,13 +32,13 @@ MARGIN, HEADER_H = 24, 64
 STYLE = """
   .surface { fill: #fcfcfb } .title { fill: #0b0b0b; font-weight: 600 }
   .text { fill: #52514e } .muted { fill: #898781 } .axis { stroke: #c3c2b7 }
-  .rn { fill: #2a78d6 } .exact { fill: #eb6834 }
+  .rn { fill: #2a78d6 } .exact { fill: #eb6834 } .nitro { fill: #1baf7a }
   .run { fill: #0b0b0b; stroke: #fcfcfb; stroke-width: 1.5 }
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px }
   @media (prefers-color-scheme: dark) {
     .surface { fill: #1a1a19 } .title { fill: #f0efec }
     .text { fill: #c3c2b7 } .axis { stroke: #383835 }
-    .rn { fill: #3987e5 } .exact { fill: #d95926 }
+    .rn { fill: #3987e5 } .exact { fill: #d95926 } .nitro { fill: #199e70 }
     .run { fill: #f0efec; stroke: #1a1a19 }
   }
 """
@@ -69,16 +69,19 @@ def panel(x, y, metric, rows):
             out.append(f'<circle class="run" cx="{left + value * scale:.1f}" cy="{middle}" r="3"/>')
         end = left + max(values[app]) * scale + 10
         out.append(f'<text class="text" x="{end:.1f}" y="{middle + 4}">{median:.{decimals}f} {unit}</text>')
-    bottom = y + 28 + 2 * BAR_H + BAR_GAP + 4
+    bottom = y + 28 + len(APPS) * (BAR_H + BAR_GAP) - BAR_GAP + 4
     out.append(f'<line class="axis" x1="{left}" y1="{y + 24}" x2="{left}" y2="{bottom}"/>')
     return out
 
 
 rows = list(csv.DictReader(open(sys.argv[1])))
+# A panel has a bar for each app the CSV has, in the order above.
+APPS = {app: label for app, label in ALL_APPS.items() if any(row["app"] == app for row in rows)}
+PANEL_H = 60 + len(APPS) * (BAR_H + BAR_GAP)
 METRICS = {name: spec for name, spec in ALL_METRICS.items() if name in rows[0]}
 if "nav_wall_s" in rows[0]:  # the navigation session taps instead of swiping
     METRICS["hitches"] = ("Late frames during 16 transitions", "", 0)
-TITLE = sys.argv[3] if len(sys.argv) > 3 else "RN and Exact on the iOS Simulator"
+TITLE = sys.argv[3] if len(sys.argv) > 3 else "The builds on the iOS Simulator"
 runs = len(rows) // len(APPS)
 grid_rows = -(-len(METRICS) // COLUMNS)
 width = MARGIN * 2 + COLUMNS * PANEL_W
