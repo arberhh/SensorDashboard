@@ -73,4 +73,5 @@ needs the same, `preserveSymlinks` in `tsconfig.json`.
 - **No tests or lint in this folder yet.** `bun run typecheck` is the only check.
 - Bundle id `com.arberhh.sensordashboard.nitro` and display name "Nitro SensorDashboard", so
   it installs beside the other builds.
-- Android is scaffolded but has not been built or run.
+- iOS only. The starter's `android/` project is not in the repo; NitroUI's CLI can't recreate
+  it, so Android starts from a fresh `create-nitro-ui` starter.
