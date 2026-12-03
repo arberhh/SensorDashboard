@@ -52,6 +52,7 @@ needs the same, `preserveSymlinks` in `tsconfig.json`.
 | RN | NitroUI |
 | --- | --- |
 | `style` on `View` and `Text` | `layout` (geometry), `style` (drawing), text props on `Text` |
+| `StyleSheet.create` | `createStyles` and the `text` presets in `src/styles.ts`, spread onto the view or text |
 | `Pressable` | a `TapGestureRecognizer`, through `src/hooks/useTap.ts` |
 | `FlashList` with `data` and `renderItem` | `List` with a `ListDataSource`: `replaceData` once per change, the sensor id as the key |
 | `ListHeaderComponent`, `ListEmptyComponent` | rows of their own type (`summary`, `empty`) |

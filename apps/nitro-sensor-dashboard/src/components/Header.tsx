@@ -1,6 +1,7 @@
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
 
 import { useTap } from "../hooks/useTap";
+import { createStyles, text } from "../styles";
 import theme from "../theme";
 import SensorFeedModeToggle from "./SensorFeedModeToggle";
 
@@ -14,7 +15,7 @@ const SIDE_WIDTH = 96;
 function BackButton({ onPress }: { onPress: () => void }) {
   const tap = useTap(onPress);
   return (
-    <View gestureRecognizers={tap} layout={{ paddingRight: theme.spacing.l }}>
+    <View {...styles.back} gestureRecognizers={tap}>
       <Text color={theme.colors.text} fontSize={theme.fontSizes.display} lineHeight={BAR_HEIGHT}>
         ‹
       </Text>
@@ -31,31 +32,45 @@ function Header({ title, onBack }: { title: string; onBack?: () => void }) {
   return (
     <View
       layout={{
-        alignItems: "center",
-        flexDirection: "row",
+        ...styles.bar.layout,
         height: insets.top + BAR_HEIGHT + BAR_BOTTOM,
-        paddingBottom: BAR_BOTTOM,
-        paddingHorizontal: theme.spacing.m,
         paddingTop: insets.top,
       }}
-      style={{ background: theme.colors.background }}
+      style={styles.bar.style}
     >
-      <View layout={{ width: SIDE_WIDTH }}>{onBack ? <BackButton onPress={onBack} /> : null}</View>
-      <Text
-        color={theme.colors.text}
-        fontSize={theme.fontSizes.l}
-        fontWeight="semibold"
-        layout={{ flex: 1 }}
-        numberOfLines={1}
-        textAlign="center"
-      >
+      <View {...styles.left}>{onBack ? <BackButton onPress={onBack} /> : null}</View>
+      <Text {...text.barTitle} {...styles.title} numberOfLines={1} textAlign="center">
         {title}
       </Text>
-      <View layout={{ alignItems: "flex-end", width: SIDE_WIDTH }}>
+      <View {...styles.right}>
         <SensorFeedModeToggle />
       </View>
     </View>
   );
 }
+
+const styles = createStyles({
+  back: {
+    layout: { paddingRight: theme.spacing.l },
+  },
+  bar: {
+    layout: {
+      alignItems: "center",
+      flexDirection: "row",
+      paddingBottom: BAR_BOTTOM,
+      paddingHorizontal: theme.spacing.m,
+    },
+    style: { background: theme.colors.background },
+  },
+  left: {
+    layout: { width: SIDE_WIDTH },
+  },
+  right: {
+    layout: { alignItems: "flex-end", width: SIDE_WIDTH },
+  },
+  title: {
+    layout: { flex: 1 },
+  },
+});
 
 export default Header;
