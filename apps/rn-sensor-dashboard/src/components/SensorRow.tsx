@@ -2,14 +2,12 @@ import React from "react";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import { formatDeviation, getLocationIcon, theme } from "sensor-react";
+import { formatDeviation, getLocationIcon, getTypeStyle, theme } from "sensor-react";
 import type { Sensor } from "sensor-core";
 
 function RenderRow({ item: sensor }: { item: Sensor }) {
   const navigation = useNavigation();
-  const readingColor =
-    sensor.type === "temperature" ? theme.colors.temperature : theme.colors.humidity;
-  const readingIcon = sensor.type === "temperature" ? "🌡️" : "💧";
+  const typeStyle = getTypeStyle(sensor.type);
   const locationIcon = getLocationIcon(sensor.name);
 
   function onSensorPress() {
@@ -30,8 +28,8 @@ function RenderRow({ item: sensor }: { item: Sensor }) {
       </View>
       <View style={styles.itemStatsRow}>
         <View style={styles.itemStat}>
-          <Text style={styles.itemStatLabel}>{readingIcon} READING</Text>
-          <Text style={[styles.itemStatValue, { color: readingColor }]}>
+          <Text style={styles.itemStatLabel}>{typeStyle.icon} READING</Text>
+          <Text style={[styles.itemStatValue, { color: typeStyle.color }]}>
             {sensor.currentReading}
             {sensor.unit}
           </Text>

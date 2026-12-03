@@ -1,12 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { theme, useSensorFeedContext } from "sensor-react";
-
-const STATUS_COLORS = {
-  connected: theme.colors.statusConnected,
-  connecting: theme.colors.statusConnecting,
-  error: theme.colors.statusOffline,
-};
+import { STATUS_COLORS, theme, useSensorFeedContext } from "sensor-react";
 
 // Header-right pill: current mode + connection status dot. Tapping switches
 // between the local simulation and the backend feed.
