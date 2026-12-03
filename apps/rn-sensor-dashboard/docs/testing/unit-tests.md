@@ -4,7 +4,7 @@ Each file here tests one module's exported functions directly — plain
 function calls and `expect()`, nothing rendered. See
 [`README.md`](./README.md) for how these relate to the integration tests.
 
-## `__tests__/sensorDisplay.test.ts` → `src/utils/sensorDisplay.ts`
+## `__tests__/sensorDisplay.test.ts` → `sensor-react`'s `sensorDisplay.ts`
 
 Covers the three functions that decide how a sensor reads on screen,
 shared by `SensorRow` (the Home list) and `SensorDetailScreen`:

@@ -9,6 +9,7 @@ device.
 | [`apps/rn-sensor-dashboard`](apps/rn-sensor-dashboard/README.md) | Bare React Native CLI 0.87 | RN SensorDashboard |
 | [`apps/exact-sensor-dashboard`](apps/exact-sensor-dashboard/README.md) | [Expo Exact](https://github.com/expo/exact) | Exact SensorDashboard |
 | [`packages/sensor-core`](packages/sensor-core) | Seed data and pure logic both apps import | |
+| [`packages/sensor-react`](packages/sensor-react) | Hooks, feed context, theme and display helpers for the React builds | |
 | [`server`](server/README.md) | Rust backend for LIVE mode | |
 
 Each app has its own toolchain and README; run its commands from its folder. The apps share

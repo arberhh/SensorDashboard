@@ -11,6 +11,9 @@ other. Assume the reader knows the stack: explain the why of a choice, not the b
   (Expo Exact).
 - `packages/sensor-core`: the seed data (`sensor_readings.json`), the `Sensor` type and the pure
   logic (`sensorList`, `sensorReadings`, `sensorSnapshot`). Builds import it, so they can't drift.
+- `packages/sensor-react`: what the React builds share on top of that: the feed hooks and
+  context, `useSensorSort`, the theme tokens and the display helpers. It imports `react`, so
+  it is not for a build without React (Exact), and `sensor-core` stays free of it.
 - `server/`: the Rust backend every build follows in LIVE mode (`cargo run`, port 3000).
 - `scripts/measure`: measures the builds the same way, from outside the app. Results and charts
   go in `docs/measurements`.
@@ -100,27 +103,30 @@ checklist are in the `commit-convention`, `label-pr` and `verify-pr-testplan` sk
 Bare React Native CLI 0.87, new architecture, Hermes, TypeScript. Paths below are relative to it.
 
 - **Run and verify**: the `run-sensordashboard` skill (setup, launch, a phone, gotchas).
-- **Pre-commit hook** (`.githooks`): runs `oxfmt` on this app and on `sensor-core`, then
+- **Pre-commit hook** (`.githooks`): runs `oxfmt` on this app and on the shared packages, then
   `git add`s whole files, so partially staged hunks leak into the commit. Split by
   working-tree state, or `--no-verify` for already-formatted files.
-- **Feed**: `src/hooks` and `src/context/SensorFeedContext.tsx`; the server address is in
-  `src/config.ts`.
+- **Feed**: the hooks and `SensorFeedProvider` come from `sensor-react`. This app passes it
+  its WebSocket (`src/feedSocket.ts`); the server address is in `src/config.ts`.
 - **Lists**: `FlashList`, not `FlatList` (ARB-20: filtering swaps which sensors fill the visible
   rows, which forces `FlatList` to mount fresh cells). Don't add `getItemLayout`, `windowSize` or
   `initialNumToRender`. `renderSensorRow` is module-scope and `SensorRow` is not `React.memo`:
   FlashList already gates on `item` identity.
-- **Sort/filter**: both screens sort through `useSensorSort` (`sortedIds` and `orderByIds`) and
+- **Sort/filter**: both screens sort through `sensor-react`'s `useSensorSort` and
   draw the chips from `src/components/SortChips.tsx`. TYPE changes go through
   `requestIdleCallback` (typed in `src/types/globals.d.ts`; `InteractionManager` is gone).
-- **Theme**: `src/theme/index.ts`, default export (`colors`, `fontSizes`, `spacing`, `radii`).
-  No hex or raw pixels in `StyleSheet`.
+- **Theme**: `theme` from `sensor-react` (`colors`, `fontSizes`, `spacing`, `radii`). No hex
+  or raw pixels in `StyleSheet`.
 - **Code**: no `any` and no `as` to quiet an error. `async`/`await` with `try`/`catch`, never
   `.then` or `.catch` chains. Platform differences go in `.ios.tsx`/`.android.tsx`/`.web.tsx`,
   not inline `Platform.OS`, unless the difference is one line. No manual memoization without a
   measured reason.
 - **Tests**: unit tests per util and hook, plus `HomeScreen.integration.test.tsx`; the
-  `sensor-core` tests run from this app's `__tests__`. Docs in `docs/testing`, the profiling
+  `sensor-core` and `sensor-react` tests run from this app's `__tests__`. Docs in `docs/testing`, the profiling
   method and raw logs in `docs/profiling`.
+- **Shared packages**: they are linked from `packages/`, where there is no `node_modules`.
+  Metro (`watchFolders`, `nodeModulesPaths`), Jest (`modulePaths`) and tsc
+  (`preserveSymlinks`) are each told to resolve what they import from this app.
 - **Metro**: if a Metro from another folder holds 8081, JS comes from the wrong checkout:
   restart it from here. If `node_modules` is a symlink (worktrees), Metro needs
   `watchFolders` and `resolver.nodeModulesPaths`.
