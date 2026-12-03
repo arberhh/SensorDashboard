@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useMemo, useState } from "react";
 
-import { useSensorFeed } from "@/hooks/useSensorFeed";
-import type { FeedMode, SensorFeedResult } from "@/types/feed";
+import { useSensorFeed } from "./useSensorFeed";
+import type { FeedMode, OpenFeedSocket, SensorFeedResult } from "./feed";
 
 type SensorFeedContextValue = SensorFeedResult & {
   mode: FeedMode;
@@ -10,9 +10,15 @@ type SensorFeedContextValue = SensorFeedResult & {
 
 const SensorFeedContext = createContext<SensorFeedContextValue | null>(null);
 
-export function SensorFeedProvider({ children }: { children: React.ReactNode }) {
+type SensorFeedProviderProps = {
+  // A module-level function: a new one on each render would reconnect the feed.
+  openSocket: OpenFeedSocket;
+  children: React.ReactNode;
+};
+
+export function SensorFeedProvider({ openSocket, children }: SensorFeedProviderProps) {
   const [mode, setMode] = useState<FeedMode>("local");
-  const feed = useSensorFeed(mode);
+  const feed = useSensorFeed(mode, openSocket);
 
   const { sensors, status } = feed;
   const value = useMemo(

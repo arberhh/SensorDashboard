@@ -4,12 +4,10 @@ import { View, StyleSheet } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-import theme from "@/theme";
+import { theme, useSensorFeedContext, useSensorSort } from "sensor-react";
 import { filterSensorsByType, type TypeFilter, type Sensor } from "sensor-core";
 import { renderSensorRow } from "@/components/SensorRow";
 import { Chip, ChipGroup, SortGroups } from "@/components/SortChips";
-import { useSensorFeedContext } from "@/context/SensorFeedContext";
-import { useSensorSort } from "@/hooks/useSensorSort";
 
 const HomeScreen: React.FC = () => {
   const { sensors } = useSensorFeedContext();

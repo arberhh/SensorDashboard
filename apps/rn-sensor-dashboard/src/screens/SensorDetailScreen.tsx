@@ -4,12 +4,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { FlashList } from "@shopify/flash-list";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
-import theme from "@/theme";
+import {
+  formatDeviation,
+  getLocationIcon,
+  getTypeStyle,
+  theme,
+  useSensorFeedContext,
+  useSensorSort,
+} from "sensor-react";
 import { SortGroups } from "@/components/SortChips";
-import { useSensorFeedContext } from "@/context/SensorFeedContext";
-import { useSensorSort } from "@/hooks/useSensorSort";
 import { filterSimilarSensors, type Sensor } from "sensor-core";
-import { formatDeviation, getLocationIcon, getTypeStyle } from "@/utils/sensorDisplay";
 import type { RootStackParamList } from "@/navigation/RootStack";
 
 type SensorDetailScreenProps = NativeStackScreenProps<RootStackParamList, "SensorDetail">;

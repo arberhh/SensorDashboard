@@ -4,7 +4,8 @@
 
 import { act, renderHook } from "@testing-library/react-native";
 
-import { useBackendSensorFeed } from "@/hooks/useBackendSensorFeed";
+import { openFeedSocket } from "@/feedSocket";
+import { useBackendSensorFeed } from "sensor-react";
 import { initialSensors } from "sensor-core";
 
 class FakeSocket {
@@ -37,7 +38,7 @@ describe("useBackendSensorFeed", () => {
   });
 
   test("a snapshot replaces the sensors and marks the feed connected", async () => {
-    const { result } = await renderHook(() => useBackendSensorFeed(true));
+    const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
     const snapshot = initialSensors.slice(0, 2);
 
     await act(async () => latestSocket().onmessage?.({ data: JSON.stringify(snapshot) }));
@@ -50,7 +51,7 @@ describe("useBackendSensorFeed", () => {
   test.each(["not json", "null", '{"error":"nope"}', "[null]", '[{"id":1,"name":"no readings"}]'])(
     "a malformed frame (%s) is ignored",
     async (data) => {
-      const { result } = await renderHook(() => useBackendSensorFeed(true));
+      const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
 
       await act(async () => latestSocket().onmessage?.({ data }));
 
@@ -61,7 +62,7 @@ describe("useBackendSensorFeed", () => {
 
   test("a closed socket sets 'error', keeps the sensors and reconnects after 5s", async () => {
     jest.useFakeTimers();
-    const { result } = await renderHook(() => useBackendSensorFeed(true));
+    const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
     const closed = latestSocket();
 
     await act(async () => closed.onclose?.());
@@ -75,7 +76,7 @@ describe("useBackendSensorFeed", () => {
 
   test("unmounting closes the socket without scheduling a retry", async () => {
     jest.useFakeTimers();
-    const { unmount } = await renderHook(() => useBackendSensorFeed(true));
+    const { unmount } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
     const socket = latestSocket();
     const socketsBefore = FakeSocket.created.length;
 
@@ -89,7 +90,7 @@ describe("useBackendSensorFeed", () => {
   });
 
   test("does nothing while disabled", async () => {
-    await renderHook(() => useBackendSensorFeed(false));
+    await renderHook(() => useBackendSensorFeed(false, openFeedSocket));
     expect(FakeSocket.created).toHaveLength(0);
   });
 });

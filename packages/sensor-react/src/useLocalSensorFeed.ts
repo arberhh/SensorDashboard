@@ -7,7 +7,7 @@ import {
   generateReading,
   type TSensor,
 } from "sensor-core";
-import type { SensorFeedResult } from "@/types/feed";
+import type { SensorFeedResult } from "./feed";
 
 // Fixed per sensor for the app's lifetime, so deviationPercent keeps
 // measuring against the same baseline as the readings fluctuate.

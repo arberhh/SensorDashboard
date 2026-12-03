@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { useSensorFeedContext } from "@/context/SensorFeedContext";
-import theme from "@/theme";
+import { theme, useSensorFeedContext } from "sensor-react";
 
 const STATUS_COLORS = {
   connected: theme.colors.statusConnected,

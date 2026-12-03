@@ -2,7 +2,7 @@
  * @format
  */
 
-import { sortReducer } from "@/hooks/useSensorSort";
+import { sortReducer } from "sensor-react";
 import type { Sensor } from "sensor-core";
 
 function makeSensor(overrides: Partial<Sensor>): Sensor {

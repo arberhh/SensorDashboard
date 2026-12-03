@@ -1,0 +1,9 @@
+{
+  "name": "sensor-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The hooks, feed context, theme and display helpers the React builds of the app share.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
