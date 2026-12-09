@@ -8,7 +8,8 @@ device.
 | --- | --- | --- |
 | [`apps/rn-sensor-dashboard`](apps/rn-sensor-dashboard/README.md) | Bare React Native CLI 0.87 | RN SensorDashboard |
 | [`apps/exact-sensor-dashboard`](apps/exact-sensor-dashboard/README.md) | [Expo Exact](https://github.com/expo/exact) | Exact SensorDashboard |
-| [`packages/sensor-core`](packages/sensor-core) | Seed data and pure logic both apps import | |
+| [`apps/nitro-sensor-dashboard`](apps/nitro-sensor-dashboard/README.md) | [NitroUI](https://github.com/margelo/nitro-ui) 0.3.0 | Nitro SensorDashboard |
+| [`packages/sensor-core`](packages/sensor-core) | Seed data and pure logic every app imports | |
 | [`packages/sensor-react`](packages/sensor-react) | Hooks, feed context, theme and display helpers for the React builds | |
 | [`server`](server/README.md) | Rust backend for LIVE mode | |
 
@@ -21,6 +22,8 @@ land in the others.
 [`scripts/measure`](scripts/measure/README.md) measures the builds the same way, from outside the
 app, on release builds. The results, with charts and the raw rows, are in
 [`docs/measurements`](docs/measurements/README.md).
+
+The numbers below are for the RN and Exact builds; the NitroUI build is not measured yet.
 
 On an iPhone 17 Pro, RN delivered almost no frames late while scrolling or navigating and Exact
 about 10 per run; both are in Apple's good band. Exact used less memory: 27 MB against 43 MB
