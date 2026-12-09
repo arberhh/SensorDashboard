@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import {
   createListDataSource,
   List,
@@ -10,9 +10,10 @@ import {
 import Header from "../components/Header";
 import SensorRow from "../components/SensorRow";
 import { Chip, ChipGroup, SortGroups } from "../components/SortChips";
-import { useSensorFeedContext, useSensorSort } from "sensor-react";
+import { TYPE_FILTERS, useSensorList } from "sensor-react";
+import { createStyles } from "../styles";
 import theme from "../theme";
-import { filterSensorsByType, type Sensor, type TypeFilter } from "sensor-core";
+import type { Sensor } from "sensor-core";
 
 type Rows = { sensor: Sensor };
 
@@ -29,63 +30,31 @@ function createSensorRows() {
 }
 
 function HomeScreen() {
-  const { sensors } = useSensorFeedContext();
+  const { sensors, typeFilter, toggleTypeFilter, activeSort, pressSort } = useSensorList();
   const insets = useSafeAreaInsets();
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
-  const { activeSort, ordered, pressSort } = useSensorSort(sensors);
   const [rows] = useState(createSensorRows);
-
-  // Pressing the active filter toggles it back off (to "all"); pressing
-  // "all" while already on "all" is still a no-op.
-  function pressTypeFilter(filter: TypeFilter): void {
-    setTypeFilter((current) => (current === filter ? "all" : filter));
-  }
-
-  const filteredSensors = useMemo(
-    () => filterSensorsByType(ordered, typeFilter),
-    [ordered, typeFilter],
-  );
 
   // The list reads from a data source, not from props: one replaceData per
   // change lets the native list apply a single change set.
   useLayoutEffect(() => {
     rows.replaceData(
-      filteredSensors.map((sensor) => ({ type: "sensor", key: `${sensor.id}`, data: sensor })),
+      sensors.map((sensor) => ({ type: "sensor", key: `${sensor.id}`, data: sensor })),
     );
-  }, [rows, filteredSensors]);
+  }, [rows, sensors]);
 
   return (
-    <View layout={{ flex: 1 }} style={{ background: theme.colors.background }}>
+    <View {...styles.container}>
       <Header title="Sensor Dashboard" />
-      <View
-        layout={{
-          borderWidth: theme.borderWidths.hairline,
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: theme.spacing.m,
-          marginHorizontal: theme.spacing.sm,
-          marginTop: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.m,
-          paddingVertical: theme.spacing.sm + theme.spacing.xs,
-        }}
-        style={{
-          background: theme.colors.cardBackground,
-          borderColor: theme.colors.border,
-          cornerRadius: theme.radii.m,
-        }}
-      >
+      <View {...styles.sortBar}>
         <ChipGroup label="TYPE">
-          <Chip label="All" active={typeFilter === "all"} onPress={() => pressTypeFilter("all")} />
-          <Chip
-            label="Temperature"
-            active={typeFilter === "temperature"}
-            onPress={() => pressTypeFilter("temperature")}
-          />
-          <Chip
-            label="Humidity"
-            active={typeFilter === "humidity"}
-            onPress={() => pressTypeFilter("humidity")}
-          />
+          {TYPE_FILTERS.map(({ filter, label }) => (
+            <Chip
+              key={filter}
+              label={label}
+              active={typeFilter === filter}
+              onPress={() => toggleTypeFilter(filter)}
+            />
+          ))}
         </ChipGroup>
         <SortGroups activeSort={activeSort} onPress={pressSort} />
       </View>
@@ -93,11 +62,38 @@ function HomeScreen() {
         contentPadding={{ bottom: insets.bottom, left: insets.left, right: insets.right }}
         dataSource={rows}
         estimatedItemSize={140}
-        layout={{ flex: 1 }}
+        layout={styles.list.layout}
         renderers={renderers}
       />
     </View>
   );
 }
+
+const styles = createStyles({
+  container: {
+    layout: { flex: 1 },
+    style: { background: theme.colors.background },
+  },
+  list: {
+    layout: { flex: 1 },
+  },
+  sortBar: {
+    layout: {
+      borderWidth: theme.borderWidths.hairline,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: theme.spacing.m,
+      marginHorizontal: theme.spacing.sm,
+      marginTop: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.m,
+      paddingVertical: theme.spacing.sm + theme.spacing.xs,
+    },
+    style: {
+      background: theme.colors.cardBackground,
+      borderColor: theme.colors.border,
+      cornerRadius: theme.radii.m,
+    },
+  },
+});
 
 export default HomeScreen;
