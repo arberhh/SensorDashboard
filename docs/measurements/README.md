@@ -4,11 +4,48 @@ Results from `scripts/measure` (see its README for the method and what each colu
 All runs use release builds and LOCAL mode, alternating the apps. Values are the median, with
 the lowest and highest run in brackets.
 
+## 2026-12-09, iPhone 17 Pro: RN, Exact and NitroUI
+
+The first frames for the NitroUI build. The same phone and method as the runs below, 3 runs
+per app, with three differences:
+
+- The phone is on iOS 27.2.1 (it was on 26.6.2), and the builds are made with Xcode 27.2.
+- One build was on the phone at a time. A free account's three slots held the measurement
+  runner, an unrelated app and one build, so each build was installed right before its run
+  and removed after it. The builds still alternate. The recorded launch is the second one
+  after the install.
+- The RN build has the scene lifecycle fix (#50). Without it RN ends at launch on iOS 27.
+
+![RN, Exact and NitroUI compared on an iPhone 17 Pro](2026-12-09-phone.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| Late frames during 16 swipes | 0 (0–1) | 14 (12–21) | 0 (0–1) |
+| Hitch time per second of movement | 0 ms/s (0–0.3) | 2.0 ms/s (1.7–5.2) | 0 ms/s (0–0.3) |
+| Longest hitch | none (0–16.7 ms) | 16.7 ms (12.5–141.7) | none (0–16.7 ms) |
+| Peak frames per second | 112 (111–113) | 115 (112–118) | 114 (110–114) |
+
+Raw rows: [2026-12-09-phone.csv](2026-12-09-phone.csv).
+
+- **NitroUI and RN are alike:** one late frame each in three runs.
+- **Exact delivered 12 to 21 frames late per run.** Two runs are in Apple's good band; the
+  third is just over it at 5.2 ms/s, because of one hitch of 141.7 ms. The cause of that hitch
+  was not looked into.
+- **Exact against the earlier runs:** 14 late frames here, 9 and 10 before. The iOS version,
+  Xcode and the install before each run all changed, so the difference can't be put on one of
+  them.
+- NitroUI's swipes took about 2 s longer to send (72.5 to 73.1 s against 70.3 to 70.8 s).
+- Two earlier attempts on the same day stopped early (the phone locked, and RN did not launch
+  before its fix). Their five finished recordings are not in the table and agree with it:
+  Exact 10 and 11 late frames, NitroUI 0 in all three.
+- Not measured: CPU and memory on the phone, and navigation, for the NitroUI build.
+
 ## 2026-12-09, iOS Simulator: RN, Exact and NitroUI
 
 iPhone 17 Pro simulator (iOS 26.4), 5 runs per app, the same session as the simulator run of
 2026-11-19 below. The first run with the NitroUI build. The three builds are from the same
 commit, after the React builds moved their hooks and screen logic to `sensor-react`.
+Xcode 27.2, simulator runtime iOS 26.4 (23E244).
 
 ![RN, Exact and NitroUI compared on the iOS Simulator](2026-12-09-simulator.svg)
 
@@ -34,11 +71,12 @@ Raw rows: [2026-12-09-simulator.csv](2026-12-09-simulator.csv).
 - **Startup:** NitroUI and Exact are alike, RN about 170 ms slower. RN's 2697 ms is its first
   launch after the install; its other four runs are 1314 to 1346 ms.
 - **RN and Exact against 2026-11-19:** scroll CPU, idle CPU and startup are the same within
-  the ranges. Memory is 14 to 20 MB lower for both; the cause was not looked into.
+  the ranges. Memory is 14 to 20 MB lower for both. Exact's code did not change in between,
+  so this is the simulator or the toolchain and not the apps: don't compare simulator memory
+  between dates.
 - NitroUI's swipes took slightly longer to send (29.0 s against 28.2 s and 28.6 s).
 - Simulator CPU and memory are not device numbers, so read them as one build against another
-  only. Frames can't be measured on the simulator, and the NitroUI build has not been on a
-  phone.
+  only. Frames can't be measured on the simulator; they are in the phone run above.
 
 ## 2026-11-26, iPhone 17 Pro
 
@@ -170,6 +208,7 @@ during rapid swipes in that read.
 
 ## Not measured yet
 
-LIVE mode, filter and sort, startup on the phone, the NitroUI build on a phone, and Android.
+LIVE mode, filter and sort, startup on the phone, the NitroUI build's CPU, memory and
+navigation on a phone, and Android.
 
 To redraw a chart: `python3 scripts/measure/chart.py <results.csv> <out.svg> [title]`.
