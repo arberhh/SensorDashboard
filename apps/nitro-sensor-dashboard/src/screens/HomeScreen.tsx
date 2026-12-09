@@ -11,6 +11,7 @@ import Header from "../components/Header";
 import SensorRow from "../components/SensorRow";
 import { Chip, ChipGroup, SortGroups } from "../components/SortChips";
 import { useSensorFeedContext, useSensorSort } from "sensor-react";
+import { createStyles } from "../styles";
 import theme from "../theme";
 import { filterSensorsByType, type Sensor, type TypeFilter } from "sensor-core";
 
@@ -55,25 +56,9 @@ function HomeScreen() {
   }, [rows, filteredSensors]);
 
   return (
-    <View layout={{ flex: 1 }} style={{ background: theme.colors.background }}>
+    <View {...styles.container}>
       <Header title="Sensor Dashboard" />
-      <View
-        layout={{
-          borderWidth: theme.borderWidths.hairline,
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: theme.spacing.m,
-          marginHorizontal: theme.spacing.sm,
-          marginTop: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.m,
-          paddingVertical: theme.spacing.sm + theme.spacing.xs,
-        }}
-        style={{
-          background: theme.colors.cardBackground,
-          borderColor: theme.colors.border,
-          cornerRadius: theme.radii.m,
-        }}
-      >
+      <View {...styles.sortBar}>
         <ChipGroup label="TYPE">
           <Chip label="All" active={typeFilter === "all"} onPress={() => pressTypeFilter("all")} />
           <Chip
@@ -93,11 +78,38 @@ function HomeScreen() {
         contentPadding={{ bottom: insets.bottom, left: insets.left, right: insets.right }}
         dataSource={rows}
         estimatedItemSize={140}
-        layout={{ flex: 1 }}
+        layout={styles.list.layout}
         renderers={renderers}
       />
     </View>
   );
 }
+
+const styles = createStyles({
+  container: {
+    layout: { flex: 1 },
+    style: { background: theme.colors.background },
+  },
+  list: {
+    layout: { flex: 1 },
+  },
+  sortBar: {
+    layout: {
+      borderWidth: theme.borderWidths.hairline,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: theme.spacing.m,
+      marginHorizontal: theme.spacing.sm,
+      marginTop: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.m,
+      paddingVertical: theme.spacing.sm + theme.spacing.xs,
+    },
+    style: {
+      background: theme.colors.cardBackground,
+      borderColor: theme.colors.border,
+      cornerRadius: theme.radii.m,
+    },
+  },
+});
 
 export default HomeScreen;
