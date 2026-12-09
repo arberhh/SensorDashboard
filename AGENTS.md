@@ -157,19 +157,23 @@ Metro. See its README for setup, run and the list of differences.
 - The SDK's own guides are in `node_modules/nitro-ui-cli/skills`. The package READMEs and
   types in `node_modules/nitro-ui-*` are the reference, because the SDK changes between
   releases.
-- The feed, the sort, the theme and the display helpers come from `sensor-react`; only the
-  socket (`src/feedSocket.ts`) and two extra tokens (`src/theme.ts`) are this app's.
+- The feed, the sort, the screens' logic, the theme and the display helpers come from
+  `sensor-react`; only the socket (`src/feedSocket.ts`) and two extra tokens
+  (`src/theme.ts`) are this app's.
 - `patches/nitro-ui-bundler.patch` (`symlinks: false`) is what lets the bundler resolve
   `sensor-react`'s `react` import from this app. Keep it until NitroUI handles linked
   packages itself.
 - No `react-native` imports: `layout` holds geometry, `style` drawing, text props are on
   `Text`, and a tap is a `TapGestureRecognizer` (`src/hooks/useTap.ts`).
+- Styles are named, not inline: `createStyles` and the `text` presets in `src/styles.ts`,
+  spread onto the view or text. Only a value that depends on data is written in the view.
 - A list reads a `ListDataSource`: call `replaceData` once per change, with the sensor id as
   the key.
 - `ios/` is committed and hand-edited: the CLI can't recreate it. There is no `android/`
   project yet. `.nitro/` is generated.
-- Checks: `bun run typecheck`. After changing dependencies, `bun install` (it runs
-  `nitro-ui prepare` and applies the patch).
+- Checks: `bun run typecheck`. After changing dependencies, or after adding a file to a
+  shared package (bun links it file by file), `bun install` (it runs `nitro-ui prepare` and
+  applies the patch).
 
 ## The server (`server/`)
 
