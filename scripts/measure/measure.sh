@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: measure.sh <rn|exact> <run#> <results.csv>
+# usage: measure.sh <rn|exact|nitro> <run#> <results.csv>
 # One measured run of one app on the iOS Simulator: relaunch it, let it sit
 # through idle ticks, then scroll the list down and back up with the same
 # scripted swipes for both apps (agent-device). Appends one CSV row.
@@ -13,7 +13,8 @@ SWIPES=15         # each way
 case $APP in
   rn) ID=com.arberhh.sensordashboard ;;
   exact) ID=com.arberhh.sensordashboard.exact ;;
-  *) echo "rn or exact" >&2; exit 1 ;;
+  nitro) ID=com.arberhh.sensordashboard.nitro ;;
+  *) echo "rn, exact or nitro" >&2; exit 1 ;;
 esac
 
 # A named session, so the run does not depend on the folder it starts from.
