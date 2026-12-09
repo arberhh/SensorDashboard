@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { FlashList } from "@shopify/flash-list";
@@ -8,12 +8,14 @@ import {
   formatDeviation,
   getLocationIcon,
   getTypeStyle,
+  noSimilarSensorsText,
+  sensorDetailRows,
+  sensorNotFoundText,
   theme,
-  useSensorFeedContext,
-  useSensorSort,
+  useSensorDetail,
 } from "sensor-react";
 import { SortGroups } from "@/components/SortChips";
-import { filterSimilarSensors, type Sensor } from "sensor-core";
+import type { Sensor } from "sensor-core";
 import type { RootStackParamList } from "@/navigation/RootStack";
 
 type SensorDetailScreenProps = NativeStackScreenProps<RootStackParamList, "SensorDetail">;
@@ -46,14 +48,7 @@ function SimilarSensorRow({ sensor }: { sensor: Sensor }) {
 
 const SensorDetailScreen: React.FC<SensorDetailScreenProps> = ({ route }) => {
   const { sensorId } = route.params;
-  const { sensors } = useSensorFeedContext();
-  const sensor = sensors.find((s) => s.id === sensorId);
-  const others = useMemo(
-    () => (sensor ? filterSimilarSensors(sensors, sensor) : []),
-    [sensors, sensor],
-  );
-  // Same sort as the home screen, over the similar sensors only.
-  const { activeSort, ordered: similarSensors, pressSort } = useSensorSort(others);
+  const { sensor, similarSensors, activeSort, pressSort } = useSensorDetail(sensorId);
 
   if (!sensor) {
     return (
@@ -61,9 +56,7 @@ const SensorDetailScreen: React.FC<SensorDetailScreenProps> = ({ route }) => {
         <View style={styles.notFound}>
           <Text style={styles.notFoundIcon}>🔍</Text>
           <Text style={styles.notFoundText}>Sensor not found</Text>
-          <Text style={styles.notFoundSubtext}>
-            No sensor with ID {sensorId} exists in the current dataset.
-          </Text>
+          <Text style={styles.notFoundSubtext}>{sensorNotFoundText(sensorId)}</Text>
         </View>
       </SafeAreaView>
     );
@@ -71,6 +64,7 @@ const SensorDetailScreen: React.FC<SensorDetailScreenProps> = ({ route }) => {
 
   const typeStyle = getTypeStyle(sensor.type);
   const locationIcon = getLocationIcon(sensor.name);
+  const detailRows = sensorDetailRows(sensor);
 
   const listHeader = (
     <>
@@ -102,22 +96,15 @@ const SensorDetailScreen: React.FC<SensorDetailScreenProps> = ({ route }) => {
       <View style={styles.detailsCard}>
         <Text style={styles.sectionTitle}>Sensor Details</Text>
 
-        <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Sensor ID</Text>
-          <Text style={styles.detailValue}>{sensor.sensorId}</Text>
-        </View>
-        <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Type</Text>
-          <Text style={styles.detailValue}>{typeStyle.label}</Text>
-        </View>
-        <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Unit</Text>
-          <Text style={styles.detailValue}>{sensor.unit}</Text>
-        </View>
-        <View style={[styles.detailRow, styles.noBorder]}>
-          <Text style={styles.detailLabel}>Deviation</Text>
-          <Text style={styles.detailValue}>{formatDeviation(sensor.deviationPercent)}</Text>
-        </View>
+        {detailRows.map(({ label, value }, index) => (
+          <View
+            key={label}
+            style={[styles.detailRow, index === detailRows.length - 1 && styles.noBorder]}
+          >
+            <Text style={styles.detailLabel}>{label}</Text>
+            <Text style={styles.detailValue}>{value}</Text>
+          </View>
+        ))}
       </View>
 
       <View style={styles.similarHeaderRow}>
@@ -138,9 +125,7 @@ const SensorDetailScreen: React.FC<SensorDetailScreenProps> = ({ route }) => {
         keyExtractor={(item: Sensor) => `${item.id}`}
         renderItem={({ item }: { item: Sensor }) => <SimilarSensorRow sensor={item} />}
         ListHeaderComponent={listHeader}
-        ListEmptyComponent={
-          <Text style={styles.emptyText}>No other {typeStyle.label.toLowerCase()} sensors</Text>
-        }
+        ListEmptyComponent={<Text style={styles.emptyText}>{noSimilarSensorsText(sensor)}</Text>}
         contentContainerStyle={styles.listContent}
       />
     </SafeAreaView>

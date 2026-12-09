@@ -5,6 +5,7 @@ import { useTap } from "../hooks/useTap";
 import { createStyles, text } from "../styles";
 import theme from "../theme";
 import type { ActiveSort, SortDirection, SortField } from "sensor-core";
+import { SORT_DIRECTIONS, SORT_FIELDS } from "sensor-react";
 
 type ChipProps = {
   label: string;
@@ -30,15 +31,6 @@ export function ChipGroup({ label, children }: { label: string; children: ReactN
     </View>
   );
 }
-
-const SORT_FIELDS: { field: SortField; label: string }[] = [
-  { field: "trend", label: "TREND" },
-  { field: "name", label: "NAME" },
-];
-const SORT_DIRECTIONS: { direction: SortDirection; label: string }[] = [
-  { direction: "asc", label: "Asc ↑" },
-  { direction: "desc", label: "Desc ↓" },
-];
 
 type SortGroupsProps = {
   activeSort: ActiveSort;
