@@ -4,6 +4,42 @@ Results from `scripts/measure` (see its README for the method and what each colu
 All runs use release builds and LOCAL mode, alternating the apps. Values are the median, with
 the lowest and highest run in brackets.
 
+## 2026-12-09, iOS Simulator: RN, Exact and NitroUI
+
+iPhone 17 Pro simulator (iOS 26.4), 5 runs per app, the same session as the simulator run of
+2026-11-19 below. The first run with the NitroUI build. The three builds are from the same
+commit, after the React builds moved their hooks and screen logic to `sensor-react`.
+
+![RN, Exact and NitroUI compared on the iOS Simulator](2026-12-09-simulator.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| CPU during 30 swipes, less the tool's share | 2.44 s (2.37–2.47) | 2.12 s (2.08–2.30) | 1.32 s (1.02–1.35) |
+| CPU during 30 swipes, the tool included | 6.15 s (6.06–6.24) | 5.55 s (5.47–5.71) | 5.47 s (5.27–5.48) |
+| The tool's share (30 swipes that move nothing) | 3.75 s (3.69–3.80) | 3.41 s (3.39–3.45) | 4.15 s (4.13–4.25) |
+| CPU over 20 s idle | 0.08 s (0.05–0.09) | 0.12 s (0.11–0.12) | 0.07 s (0.04–0.07) |
+| Startup | 1337 ms (1314–2697) | 1168 ms (1136–1181) | 1172 ms (1130–1180) |
+| Memory after launch | 251 MB (251–254) | 261 MB (258–261) | 243 MB (241–244) |
+| Memory after scroll | 299 MB (296–303) | 300 MB (298–302) | 274 MB (268–277) |
+
+Raw rows: [2026-12-09-simulator.csv](2026-12-09-simulator.csv).
+
+- **Scrolling:** NitroUI used the least CPU of its own, 1.32 s against 2.12 s for Exact and
+  2.44 s for RN, and every NitroUI run is below every run of the other two.
+- **That gap depends on the subtraction.** The swipe tool cost NitroUI more (4.15 s against
+  3.41 s and 3.75 s), so more is taken off. With the tool included, NitroUI and Exact are
+  nearly equal (5.47 s and 5.55 s) and RN is at 6.15 s.
+- **Memory:** NitroUI is the lowest, about 26 MB under the other two after the scroll.
+- **Idle:** NitroUI and RN are alike, Exact a little higher. All are under 1% of one core.
+- **Startup:** NitroUI and Exact are alike, RN about 170 ms slower. RN's 2697 ms is its first
+  launch after the install; its other four runs are 1314 to 1346 ms.
+- **RN and Exact against 2026-11-19:** scroll CPU, idle CPU and startup are the same within
+  the ranges. Memory is 14 to 20 MB lower for both; the cause was not looked into.
+- NitroUI's swipes took slightly longer to send (29.0 s against 28.2 s and 28.6 s).
+- Simulator CPU and memory are not device numbers, so read them as one build against another
+  only. Frames can't be measured on the simulator, and the NitroUI build has not been on a
+  phone.
+
 ## 2026-11-26, iPhone 17 Pro
 
 The same phone and method as the run of 2026-11-19 below, 3 runs per app, after RN's two
@@ -134,6 +170,6 @@ during rapid swipes in that read.
 
 ## Not measured yet
 
-LIVE mode, filter and sort, startup on the phone, and Android.
+LIVE mode, filter and sort, startup on the phone, the NitroUI build on a phone, and Android.
 
 To redraw a chart: `python3 scripts/measure/chart.py <results.csv> <out.svg> [title]`.

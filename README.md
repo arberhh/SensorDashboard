@@ -23,8 +23,13 @@ land in the others.
 app, on release builds. The results, with charts and the raw rows, are in
 [`docs/measurements`](docs/measurements/README.md).
 
-The numbers below are for the RN and Exact builds; the NitroUI build is not measured yet.
+The phone numbers are for the RN and Exact builds; the NitroUI build is measured on the
+simulator only.
 
 On an iPhone 17 Pro, RN delivered almost no frames late while scrolling or navigating and Exact
 about 10 per run; both are in Apple's good band. Exact used less memory: 27 MB against 43 MB
-after scrolling. On the simulator, Exact used about 12% less CPU to scroll.
+after scrolling.
+
+On the simulator, NitroUI used the least CPU to scroll (1.32 s, against 2.12 s for Exact and
+2.44 s for RN, the swipe tool's share taken off) and the least memory (274 MB after scrolling,
+against about 300 MB).
