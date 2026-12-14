@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 502" width="848" height="502" role="img" aria-label="The builds on the iOS Simulator">
+<style>
+  .surface { fill: #fcfcfb } .title { fill: #0b0b0b; font-weight: 600 }
+  .text { fill: #52514e } .muted { fill: #898781 } .axis { stroke: #c3c2b7 }
+  .rn { fill: #2a78d6 } .exact { fill: #eb6834 } .nitro { fill: #1baf7a }
+  .run { fill: #0b0b0b; stroke: #fcfcfb; stroke-width: 1.5 }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19 } .title { fill: #f0efec }
+    .text { fill: #c3c2b7 } .axis { stroke: #383835 }
+    .rn { fill: #3987e5 } .exact { fill: #d95926 } .nitro { fill: #199e70 }
+    .run { fill: #f0efec; stroke: #1a1a19 }
+  }
+</style>
+<rect class="surface" width="848" height="502" rx="8"/>
+<text class="title" x="24" y="30" style="font-size: 15px">The builds on the iOS Simulator</text>
+<text class="muted" x="24" y="48">Bar: median of 5 runs. Dots: each run. Lower is better. Every panel has its own scale, from zero.</text>
+<text class="title" x="24" y="78">CPU during 30 swipes, less the tool's share</text>
+<text class="text" x="24" y="105.0">RN</text>
+<path class="rn" d="M72,92 h213.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-213.3 z"/>
+<circle class="run" cx="291.1" cy="101.0" r="3"/>
+<circle class="run" cx="283.1" cy="101.0" r="3"/>
+<circle class="run" cx="292.0" cy="101.0" r="3"/>
+<circle class="run" cx="285.8" cy="101.0" r="3"/>
+<circle class="run" cx="289.3" cy="101.0" r="3"/>
+<text class="text" x="302.0" y="105.0">2.44 s</text>
+<text class="text" x="24" y="131.0">Exact</text>
+<path class="exact" d="M72,118 h184.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-184.8 z"/>
+<circle class="run" cx="259.0" cy="127.0" r="3"/>
+<circle class="run" cx="260.8" cy="127.0" r="3"/>
+<circle class="run" cx="257.3" cy="127.0" r="3"/>
+<circle class="run" cx="268.0" cy="127.0" r="3"/>
+<circle class="run" cx="276.9" cy="127.0" r="3"/>
+<text class="text" x="286.9" y="131.0">2.12 s</text>
+<text class="text" x="24" y="157.0">Nitro</text>
+<path class="nitro" d="M72,144 h113.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-113.6 z"/>
+<circle class="run" cx="190.5" cy="153.0" r="3"/>
+<circle class="run" cx="192.2" cy="153.0" r="3"/>
+<circle class="run" cx="189.6" cy="153.0" r="3"/>
+<circle class="run" cx="177.1" cy="153.0" r="3"/>
+<circle class="run" cx="162.9" cy="153.0" r="3"/>
+<text class="text" x="202.2" y="157.0">1.32 s</text>
+<line class="axis" x1="72" y1="88" x2="72" y2="166"/>
+<text class="title" x="424" y="78">CPU over 20 s idle</text>
+<text class="text" x="424" y="105.0">RN</text>
+<path class="rn" d="M472,92 h142.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-142.7 z"/>
+<circle class="run" cx="563.7" cy="101.0" r="3"/>
+<circle class="run" cx="618.7" cy="101.0" r="3"/>
+<circle class="run" cx="618.7" cy="101.0" r="3"/>
+<circle class="run" cx="637.0" cy="101.0" r="3"/>
+<circle class="run" cx="600.3" cy="101.0" r="3"/>
+<text class="text" x="647.0" y="105.0">0.08 s</text>
+<text class="text" x="424" y="131.0">Exact</text>
+<path class="exact" d="M472,118 h216.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-216.0 z"/>
+<circle class="run" cx="692.0" cy="127.0" r="3"/>
+<circle class="run" cx="673.7" cy="127.0" r="3"/>
+<circle class="run" cx="692.0" cy="127.0" r="3"/>
+<circle class="run" cx="673.7" cy="127.0" r="3"/>
+<circle class="run" cx="692.0" cy="127.0" r="3"/>
+<text class="text" x="702.0" y="131.0">0.12 s</text>
+<text class="text" x="424" y="157.0">Nitro</text>
+<path class="nitro" d="M472,144 h124.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-124.3 z"/>
+<circle class="run" cx="600.3" cy="153.0" r="3"/>
+<circle class="run" cx="600.3" cy="153.0" r="3"/>
+<circle class="run" cx="545.3" cy="153.0" r="3"/>
+<circle class="run" cx="582.0" cy="153.0" r="3"/>
+<circle class="run" cx="600.3" cy="153.0" r="3"/>
+<text class="text" x="610.3" y="157.0">0.07 s</text>
+<line class="axis" x1="472" y1="88" x2="472" y2="166"/>
+<text class="title" x="24" y="216">Startup</text>
+<text class="text" x="24" y="243.0">RN</text>
+<path class="rn" d="M72,230 h105.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-105.1 z"/>
+<circle class="run" cx="292.0" cy="239.0" r="3"/>
+<circle class="run" cx="181.1" cy="239.0" r="3"/>
+<circle class="run" cx="179.3" cy="239.0" r="3"/>
+<circle class="run" cx="181.8" cy="239.0" r="3"/>
+<circle class="run" cx="179.2" cy="239.0" r="3"/>
+<text class="text" x="302.0" y="243.0">1337 ms</text>
+<text class="text" x="24" y="269.0">Exact</text>
+<path class="exact" d="M72,256 h91.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-91.3 z"/>
+<circle class="run" cx="167.3" cy="265.0" r="3"/>
+<circle class="run" cx="166.5" cy="265.0" r="3"/>
+<circle class="run" cx="164.7" cy="265.0" r="3"/>
+<circle class="run" cx="168.3" cy="265.0" r="3"/>
+<circle class="run" cx="167.8" cy="265.0" r="3"/>
+<text class="text" x="178.3" y="269.0">1168 ms</text>
+<text class="text" x="24" y="295.0">Nitro</text>
+<path class="nitro" d="M72,282 h91.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-91.6 z"/>
+<circle class="run" cx="166.2" cy="291.0" r="3"/>
+<circle class="run" cx="168.3" cy="291.0" r="3"/>
+<circle class="run" cx="167.7" cy="291.0" r="3"/>
+<circle class="run" cx="164.2" cy="291.0" r="3"/>
+<circle class="run" cx="167.6" cy="291.0" r="3"/>
+<text class="text" x="178.3" y="295.0">1172 ms</text>
+<line class="axis" x1="72" y1="226" x2="72" y2="304"/>
+<text class="title" x="424" y="216">Memory after launch</text>
+<text class="text" x="424" y="243.0">RN</text>
+<path class="rn" d="M472,230 h207.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-207.6 z"/>
+<circle class="run" cx="683.2" cy="239.0" r="3"/>
+<circle class="run" cx="685.5" cy="239.0" r="3"/>
+<circle class="run" cx="685.9" cy="239.0" r="3"/>
+<circle class="run" cx="683.6" cy="239.0" r="3"/>
+<circle class="run" cx="683.0" cy="239.0" r="3"/>
+<text class="text" x="695.9" y="243.0">251 MB</text>
+<text class="text" x="424" y="269.0">Exact</text>
+<path class="exact" d="M472,256 h215.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-215.4 z"/>
+<circle class="run" cx="691.4" cy="265.0" r="3"/>
+<circle class="run" cx="692.0" cy="265.0" r="3"/>
+<circle class="run" cx="689.4" cy="265.0" r="3"/>
+<circle class="run" cx="689.1" cy="265.0" r="3"/>
+<circle class="run" cx="691.8" cy="265.0" r="3"/>
+<text class="text" x="702.0" y="269.0">261 MB</text>
+<text class="text" x="424" y="295.0">Nitro</text>
+<path class="nitro" d="M472,282 h200.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-200.7 z"/>
+<circle class="run" cx="676.7" cy="291.0" r="3"/>
+<circle class="run" cx="676.9" cy="291.0" r="3"/>
+<circle class="run" cx="674.7" cy="291.0" r="3"/>
+<circle class="run" cx="674.5" cy="291.0" r="3"/>
+<circle class="run" cx="676.9" cy="291.0" r="3"/>
+<text class="text" x="686.9" y="295.0">243 MB</text>
+<line class="axis" x1="472" y1="226" x2="472" y2="304"/>
+<text class="title" x="24" y="354">Memory after scroll</text>
+<text class="text" x="24" y="381.0">RN</text>
+<path class="rn" d="M72,368 h213.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-213.6 z"/>
+<circle class="run" cx="287.3" cy="377.0" r="3"/>
+<circle class="run" cx="291.6" cy="377.0" r="3"/>
+<circle class="run" cx="292.0" cy="377.0" r="3"/>
+<circle class="run" cx="289.6" cy="377.0" r="3"/>
+<circle class="run" cx="288.7" cy="377.0" r="3"/>
+<text class="text" x="302.0" y="381.0">299 MB</text>
+<text class="text" x="24" y="407.0">Exact</text>
+<path class="exact" d="M72,394 h214.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-214.0 z"/>
+<circle class="run" cx="290.3" cy="403.0" r="3"/>
+<circle class="run" cx="290.0" cy="403.0" r="3"/>
+<circle class="run" cx="289.2" cy="403.0" r="3"/>
+<circle class="run" cx="288.9" cy="403.0" r="3"/>
+<circle class="run" cx="291.3" cy="403.0" r="3"/>
+<text class="text" x="301.3" y="407.0">300 MB</text>
+<text class="text" x="24" y="433.0">Nitro</text>
+<path class="nitro" d="M72,420 h194.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-194.9 z"/>
+<circle class="run" cx="273.0" cy="429.0" r="3"/>
+<circle class="run" cx="273.0" cy="429.0" r="3"/>
+<circle class="run" cx="270.9" cy="429.0" r="3"/>
+<circle class="run" cx="270.9" cy="429.0" r="3"/>
+<circle class="run" cx="267.0" cy="429.0" r="3"/>
+<text class="text" x="283.0" y="433.0">274 MB</text>
+<line class="axis" x1="72" y1="364" x2="72" y2="442"/>
+</svg>
