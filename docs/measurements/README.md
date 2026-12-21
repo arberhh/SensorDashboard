@@ -4,6 +4,100 @@ Results from `scripts/measure` (see its README for the method and what each colu
 All runs use release builds and LOCAL mode, alternating the apps. Values are the median, with
 the lowest and highest run in brackets.
 
+## 2026-12-21, iPhone 17 Pro: RN, Exact and NitroUI
+
+All three builds through every phone session on one day: frames while scrolling, CPU and
+memory, and navigation. The phone is on iOS 27.2.1 and the builds are made with Xcode 27.3
+from the same commit. 3 runs per app per session, alternating. One build was on the phone at
+a time: `run.sh` with `PHONE_APPS` removed the builds, installed the one it measured and
+launched it once before its run.
+
+### Frames while scrolling
+
+![RN, Exact and NitroUI scrolling on an iPhone 17 Pro](2026-12-21-phone.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| Late frames during 16 swipes | 2 (0–5) | 13 (8–16) | 0 (0–1) |
+| Hitch time per second of movement | 0.4 ms/s (0–1.2) | 1.9 ms/s (1.1–2.6) | 0 ms/s (0–0.2) |
+| Longest hitch | 16.7 ms (0–25.0) | 12.5 ms (8.3–16.7) | none (0–12.5 ms) |
+| Peak frames per second | 113 (111–113) | 114 (113–119) | 113 (112–114) |
+
+Raw rows: [2026-12-21-phone.csv](2026-12-21-phone.csv).
+
+- **NitroUI delivered one frame late in three runs, RN 0 to 5 per run, Exact 8 to 16.** All
+  runs are in Apple's good band (under 5 ms/s).
+- RN's 5 late frames in its third run are the most of any RN scroll run so far.
+- NitroUI's swipes took about 2 s longer to send (72.5 to 72.9 s against 70.2 to 70.9 s).
+
+### CPU and memory
+
+![CPU and memory of RN, Exact and NitroUI on an iPhone 17 Pro](2026-12-21-phone-cpu.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| CPU during 16 swipes, less the tool's share | 3.13 s (3.06–3.14) | 1.55 s (1.48–1.67) | 1.16 s (1.14–1.38) |
+| CPU during 16 swipes, the tool included | 6.75 s (6.72–6.86) | 4.71 s (4.70–4.75) | 4.84 s (4.73–5.00) |
+| The tool's share (16 swipes that move nothing) | 3.67 s (3.62–3.72) | 3.16 s (3.08–3.22) | 3.62 s (3.59–3.68) |
+| CPU over 20 s idle | 0.10 s (0.10–0.10) | 0.15 s (0.13–0.15) | 0.07 s (0.07–0.08) |
+| Memory after launch | 29.6 MB (29.5–29.9) | 24.6 MB (24.6–24.7) | 21.2 MB (21.2–21.3) |
+| Memory after scroll | 44.7 MB (44.5–45.1) | 27.8 MB (27.6–28.0) | 27.4 MB (27.3–27.4) |
+
+Raw rows: [2026-12-21-phone-cpu.csv](2026-12-21-phone-cpu.csv).
+
+- **Scrolling:** NitroUI used the least CPU of its own and RN the most, two to three times
+  the other two. With the tool included, NitroUI and Exact are close (4.84 s and 4.71 s) and RN is at
+  6.75 s. Unlike on 2026-11-26, the runs of each app are within 0.3 s of each other.
+- **Memory:** NitroUI and Exact grew by 6 and 3 MB while scrolling and end within 0.4 MB of
+  each other; RN grew by 15 MB.
+- **Idle:** all under 1% of one core.
+- NitroUI's second run was redone after the three: Instruments crashed (SIGSEGV) while
+  reading back its first recording, so that row was empty.
+
+### Navigation
+
+![RN, Exact and NitroUI navigating on an iPhone 17 Pro](2026-12-21-phone-nav.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| Late frames during 16 transitions | 2 (1–4) | 15 (15–19) | 0 (0–3) |
+| Hitch time per second of movement | 0.6 ms/s (0.3–1.1) | 2.1 ms/s (1.8–4.3) | 0 ms/s (0–0.6) |
+| Longest hitch | 16.7 ms (16.7–16.7) | 16.7 ms (12.5–75.0) | none (0–12.5 ms) |
+
+Raw rows: [2026-12-21-phone-nav.csv](2026-12-21-phone-nav.csv).
+
+- **NitroUI delivered no frame late in two of three runs, RN 1 to 4, Exact 15 to 19.** All
+  runs are in Apple's good band.
+- **Exact's long hitch is rarer than on 2026-11-26:** one of 75 ms in three runs, where it had
+  one of 75 to 83 ms in every run before.
+- Peak frames per second is left out of the table: a transition is short, so the peak says
+  little. It is in the CSV.
+
+### App size
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| The `.app` as built | 22.7 MB | 19.4 MB | 22.0 MB |
+| Symbols stripped | 12.1 MB | 19.4 MB | 13.3 MB |
+| Symbols stripped, then zipped | 4.6 MB | 9.6 MB | 4.5 MB |
+
+Raw rows: [2026-12-21-app-size.csv](2026-12-21-app-size.csv), from
+`scripts/measure/app-size.py` on the three builds measured above.
+
+- **RN** is mostly `React.framework` and `hermesvm.framework` with their debug symbols.
+  **NitroUI** is one binary with Hermes built in, also with symbols. Stripping takes both to
+  about 12 to 13 MB. **Exact** is one binary with few symbols, so stripping leaves it as is.
+- RN and Exact are within 0.1 MB of 2026-11-19.
+
+### Against the runs before
+
+RN and Exact on 2026-11-26 were on iOS 26.6.2, with both builds installed and no install
+before each run. Since then RN delivered a few more frames late (2 against 0 while scrolling,
+2 against 1 while navigating) and Exact too (13 against 9, 15 against 11). Both used more CPU
+to scroll (RN 3.13 s against 2.31 s, Exact 1.55 s against 0.98 s) and 1 to 2 MB more memory.
+The iOS version, Xcode and the install before each run all changed, so the difference can't
+be put on one of them.
+
 ## 2026-12-09, iPhone 17 Pro: RN, Exact and NitroUI
 
 The first frames for the NitroUI build. The same phone and method as the runs below, 3 runs
@@ -225,7 +319,6 @@ during rapid swipes in that read.
 
 ## Not measured yet
 
-LIVE mode, filter and sort, startup on the phone, the NitroUI build's CPU, memory and
-navigation on a phone, and Android.
+LIVE mode, filter and sort, startup on the phone, and Android.
 
 To redraw a chart: `python3 scripts/measure/chart.py <results.csv> <out.svg> [title]`.
