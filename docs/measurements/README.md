@@ -121,6 +121,23 @@ Raw rows: [2026-11-19-simulator.csv](2026-11-19-simulator.csv).
   overhead.
 - Simulator CPU and memory are not device numbers, so read them as RN against Exact only.
 
+## 2026-11-19, app size
+
+The release builds for the phone, RN and Exact.
+
+| Metric | RN | Exact |
+| --- | --- | --- |
+| On the phone | 24 MB | 19 MB |
+| The `.app` as built | 22.7 MB | 19.3 MB |
+| Symbols stripped, then zipped | 4.6 MB | 9.6 MB |
+
+- **The RN build keeps its debug symbols.** Stripping them takes it from 22.7 to 12.1 MB, most
+  of it from `React.framework` and `hermesvm.framework`. Exact's single binary has few symbols,
+  so stripping leaves it at 19.3 MB.
+- **Stripped and zipped is closer to a store download**, but it is not one: the App Store
+  thins and compresses the app its own way.
+- The phone's figure is the one the phone shows for the installed app.
+
 ## The swipe tool distorts both
 
 agent-device reads the app's whole accessibility tree before every swipe, and the app pays for
