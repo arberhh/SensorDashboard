@@ -49,7 +49,8 @@ npm run core:types     # after changing packages/sensor-core: refresh its .d.ts 
   - `live`: `useBackendSensorFeed` follows the WebSocket at `/ws` (see
     `src/config.ts`) of the Rust backend in `../../server`, which sends the full
     sensor array on connect and on every tick. Without it running, this mode
-    shows an error and retries every 5s.
+    shows an error and retries every 5s. 12s without a snapshot counts as a
+    dropped socket.
 - **Screens**: `Home` (list, TYPE filter, TREND/NAME sort) and
   `SensorDetail` (all sensor fields except `id`, plus a Similar Sensors
   list: same type, own TREND/NAME sort, rows are not pressable).

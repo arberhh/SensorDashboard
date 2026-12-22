@@ -24,7 +24,8 @@ function isSensor(row: unknown): boolean {
 }
 
 // Whether a parsed backend frame is a full sensor array. Both feeds drop a
-// frame that isn't, so a bad row never reaches a list.
+// frame that isn't, so a bad row never reaches a list and an empty frame never
+// clears it.
 export function isSensorSnapshot(frame: unknown): frame is TSensor {
-  return Array.isArray(frame) && frame.every(isSensor);
+  return Array.isArray(frame) && frame.length > 0 && frame.every(isSensor);
 }
