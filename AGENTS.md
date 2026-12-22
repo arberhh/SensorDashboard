@@ -27,6 +27,7 @@ A behaviour change in one build should land in the others. This is the shared be
   every 5s, and a tick is never deferred, because delaying live data makes it stale. LIVE
   follows the server's WebSocket at `/ws`, which sends the full array on connect and on every
   tick. Without the server, LIVE shows an error and retries every 5s. That is expected, not a bug.
+  In the React builds 12s without a snapshot counts as a drop too; Exact doesn't do this yet.
 - **Readings**: each sensor has a fixed baseline, `currentReading / (1 + deviationPercent/100)`.
   A tick draws a reading within ±8% of it and recomputes `deviationPercent`.
 - **Sort and filter**: pressing the active chip again clears it. A sort captures the id order at
@@ -191,4 +192,5 @@ Metro. See its README for setup, run and the list of differences.
 Rust; `cargo run` serves the sensors on port 3000 and broadcasts every tick on `/ws`. It is for
 development only: open CORS, no auth, state in memory. See `server/README.md`.
 
-- Its readings use the same spread as the LOCAL feed, so LIVE and LOCAL look alike.
+- It serves `sensor-core`'s seed and moves the readings with the LOCAL feed's spread. An id must
+  stay the same sensor in both feeds, because a captured sort is replayed by id.
