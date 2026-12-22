@@ -2,7 +2,7 @@
 # usage: measure.sh <rn|exact|nitro> <run#> <results.csv>
 # One measured run of one app on the iOS Simulator: relaunch it, let it sit
 # through idle ticks, then scroll the list down and back up with the same
-# scripted swipes for both apps (agent-device). Appends one CSV row.
+# scripted swipes for every app (agent-device). Appends one CSV row.
 # Env: SIM_UDID (required: the simulator's UDID).
 set -euo pipefail
 APP=$1; RUN=$2; OUT=$3

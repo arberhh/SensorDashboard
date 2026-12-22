@@ -42,8 +42,9 @@ session on a physical iPhone inside one Instruments recording: 20s idle, 8 swipe
 nothing, 8 swipes down the list and 8 back up, then 8 times a tap that opens the first row's
 detail screen and a tap on the back button. Everything is 3.5s apart: agent-device's
 accessibility read blocks the app's main thread for about half a second on a phone, and at
-400ms apart it lands on the previous fling and shows up as hitches (11 to 15 ms/s in both apps,
-against 0 to 2 once spaced).
+400ms apart it lands on the previous fling and shows up as hitches (11 to 15 ms/s in RN and Exact,
+against 0 to 2 once spaced). Closer taps were tried for the navigation too: at 2s apart Exact
+had a 67 ms hitch in every recording and up to 6.3 ms/s, against 1.6 to 2.8 ms/s at 3.5s.
 
 ```sh
 export PHONE_UDID=<udid>  # from: xcrun xctrace list devices
@@ -67,8 +68,38 @@ saving one recording took three minutes and a run of all three sessions about 14
   the one it measures and launches it once.
 - If agent-device ran before those variables were set, run `agent-device daemon stop` first:
   the running daemon keeps the old signing.
-- Install release builds on the phone first (`run-ios --mode Release --device "<name>"`,
-  `bun exact.mjs ios --release --device --run`).
+- A run that stops halfway can leave its recorder behind, and the next recording then fails
+  with "could not lock kperf": end the leftover `xctrace record` process.
+- `measure-phone.sh` hides agent-device's output. When a run fails without a reason, send the
+  same `agent-device` command by hand.
+
+### Putting the builds on a phone
+
+Release builds, signed with your team. Each command installs the build; for `PHONE_APPS`, copy
+the `.app` it leaves behind into one folder as `rn.app`, `exact.app` and `nitro.app`.
+
+```sh
+# RN: the .app is in Xcode's DerivedData, under Build/Products/Release-iphoneos
+(cd apps/rn-sensor-dashboard && npx react-native run-ios --mode Release --device "<name>" --no-packager \
+  --extra-params "DEVELOPMENT_TEAM=<team id> CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates")
+# Exact: the .app is under target/clients/, in .../production/standalone
+(cd apps/exact-sensor-dashboard && DEVELOPMENT_TEAM=<team id> bun exact.mjs ios --release --device --run)
+# NitroUI: its CLI builds for the simulator only, so build the Xcode project
+(cd apps/nitro-sensor-dashboard && xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI \
+  -configuration Release -destination "platform=iOS,id=$PHONE_UDID" -derivedDataPath .nitro/build-device \
+  DEVELOPMENT_TEAM=<team id> -allowProvisioningUpdates build)
+```
+
+- Exact can't create a provisioning profile. Make one first by building any Xcode project once
+  with `PRODUCT_BUNDLE_IDENTIFIER=com.arberhh.sensordashboard.exact DEVELOPMENT_TEAM=<team id>
+  -allowProvisioningUpdates`.
+- A free account's profiles last 7 days. After that, rebuild the builds, and for the runner
+  delete `~/.agent-device/apple-runner/derived/ios-device` so that it rebuilds too.
+- "The profile has not been explicitly trusted by the user": trust the developer on the phone,
+  in Settings, General, VPN & Device Management.
+- "Runner did not connect": `agent-device daemon stop`, uninstall the runner app from the
+  phone, delete the folder above and run again.
+- Set Auto-Lock to Never for the session: a locked phone fails installs and recordings.
 
 | Column | What it is |
 | --- | --- |
