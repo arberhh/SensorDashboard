@@ -78,6 +78,37 @@ describe("useBackendSensorFeed", () => {
     expect(result.current.status).toBe("connecting");
   });
 
+  test("a socket silent for 12s is closed, sets 'error' and reconnects after 5s", async () => {
+    jest.useFakeTimers();
+    const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
+    const silent = latestSocket();
+    const snapshot = initialSensors.slice(0, 2);
+    await act(async () => silent.onmessage?.({ data: JSON.stringify(snapshot) }));
+
+    await act(async () => jest.advanceTimersByTime(12000));
+    expect(silent.close).toHaveBeenCalled();
+    expect(result.current.status).toBe("error");
+    expect(result.current.sensors).toEqual(snapshot);
+
+    await act(async () => jest.advanceTimersByTime(5000));
+    expect(latestSocket()).not.toBe(silent);
+    expect(result.current.status).toBe("connecting");
+  });
+
+  test("each snapshot restarts the 12s silence limit", async () => {
+    jest.useFakeTimers();
+    const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
+    const socket = latestSocket();
+    const data = JSON.stringify(initialSensors);
+
+    await act(async () => jest.advanceTimersByTime(10000));
+    await act(async () => socket.onmessage?.({ data }));
+    await act(async () => jest.advanceTimersByTime(10000));
+
+    expect(latestSocket()).toBe(socket);
+    expect(result.current.status).toBe("connected");
+  });
+
   test("unmounting closes the socket without scheduling a retry", async () => {
     jest.useFakeTimers();
     const { unmount } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
@@ -85,7 +116,7 @@ describe("useBackendSensorFeed", () => {
     const socketsBefore = FakeSocket.created.length;
 
     await act(async () => unmount());
-    await act(async () => jest.advanceTimersByTime(5000));
+    await act(async () => jest.advanceTimersByTime(20000));
 
     expect(socket.close).toHaveBeenCalled();
     expect(socket.onmessage).toBeNull();
