@@ -71,12 +71,12 @@ Raw rows: [2026-12-22-phone-nav.csv](2026-12-22-phone-nav.csv).
 
 The order of the apps is the same for scroll CPU, idle CPU, memory and late frames while
 navigating. RN and NitroUI swap on late frames while scrolling (2 and 0 then, 0 and 1 now), a
-difference too small for three runs to settle; Exact has the most in both. Scroll CPU, memory and idle CPU are within
-0.3 s and 1.5 MB of that session. Exact delivered fewer frames late while navigating (9 against
-15), and a second session the same day gave 11. The recording is lighter than the Animation
-Hitches template and the navigation now follows the scroll in the same launch, so navigation
-frames are not comparable across the two methods. The app sizes are those of 2026-12-21: the
-builds are the same.
+difference too small for three runs to settle; Exact has the most in both. Scroll CPU, memory
+and idle CPU are within 0.3 s and 1.5 MB of that session. Exact delivered fewer frames late
+while navigating (9 against 15), and a second session the same day gave 11. The recording is
+lighter than the Animation Hitches template and the navigation now follows the scroll in the
+same launch, so navigation frames are not comparable across the two methods. The app sizes are
+those of 2026-12-21: the builds are the same.
 
 ## 2026-12-21, iPhone 17 Pro: RN, Exact and NitroUI
 
