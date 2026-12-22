@@ -181,4 +181,5 @@ Metro. See its README for setup, run and the list of differences.
 Rust; `cargo run` serves the sensors on port 3000 and broadcasts every tick on `/ws`. It is for
 development only: open CORS, no auth, state in memory. See `server/README.md`.
 
-- Its readings use the same spread as the LOCAL feed, so LIVE and LOCAL look alike.
+- It serves `sensor-core`'s seed and moves the readings with the LOCAL feed's spread. An id must
+  stay the same sensor in both feeds, because a captured sort is replayed by id.
