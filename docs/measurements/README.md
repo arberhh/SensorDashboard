@@ -44,8 +44,10 @@ Raw rows: [2026-12-22-phone.csv](2026-12-22-phone.csv).
 Raw rows: [2026-12-22-phone-cpu.csv](2026-12-22-phone-cpu.csv).
 
 - **Scrolling:** NitroUI used the least CPU of its own and RN the most, more than twice the
-  other two. RN's runs are further apart than before (3.08 to 3.41 s): the tool's share now
-  comes from 8 swipes and is doubled, so its spread is doubled too.
+  other two. With the tool included, Exact is just under NitroUI (4.76 s and 4.89 s).
+- **RN's runs are further apart than on 2026-12-21**, 3.08 to 3.41 s against 3.06 to 3.14 s.
+  The tool's share now comes from 8 swipes and is doubled, but that is not all of it: with the
+  tool included they are further apart too (0.42 s against 0.14 s). The cause is not known.
 - **Memory:** NitroUI and Exact end within 0.1 MB of each other; RN uses 16 MB more.
 - **Idle:** all under 1% of one core.
 
@@ -67,7 +69,9 @@ Raw rows: [2026-12-22-phone-nav.csv](2026-12-22-phone-nav.csv).
 
 ### Against 2026-12-21
 
-The order of the apps is the same on every metric. Scroll CPU, memory and idle CPU are within
+The order of the apps is the same for scroll CPU, idle CPU, memory and late frames while
+navigating. RN and NitroUI swap on late frames while scrolling (2 and 0 then, 0 and 1 now), a
+difference too small for three runs to settle; Exact has the most in both. Scroll CPU, memory and idle CPU are within
 0.3 s and 1.5 MB of that session. Exact delivered fewer frames late while navigating (9 against
 15), and a second session the same day gave 11. The recording is lighter than the Animation
 Hitches template and the navigation now follows the scroll in the same launch, so navigation
