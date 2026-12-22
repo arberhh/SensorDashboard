@@ -69,6 +69,19 @@ npm test
 # Exact app
 cd apps/exact-sensor-dashboard && bun exact.mjs test web
 
+# NitroUI app
+cd apps/nitro-sensor-dashboard && bun run typecheck
+
+# shared packages: the RN app's checks cover them; after changing sensor-core's source
+cd apps/rn-sensor-dashboard && npm run core:types
+
+# measuring scripts
+for f in scripts/measure/*.sh; do bash -n "$f"; done
+python3 -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' scripts/measure/*.py
+
+# anything, before committing
+scripts/check-private-data.sh --staged
+
 # backend
 cd server && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```

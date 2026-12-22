@@ -1,9 +1,13 @@
 ---
 name: run-sensordashboard
-description: Launch and drive this bare React Native CLI app (SensorDashboard) for local development and testing on iOS Simulator.
+description: Launch and drive the bare React Native build of SensorDashboard (apps/rn-sensor-dashboard) for local development and testing on iOS Simulator. The Exact and NitroUI builds are run from their own READMEs.
 ---
 
-# Running this app
+# Running the React Native build
+
+This skill covers `apps/rn-sensor-dashboard` only. For the Exact and NitroUI builds follow
+`apps/exact-sensor-dashboard/README.md` and `apps/nitro-sensor-dashboard/README.md`; for any
+build on a phone, and for measuring, `scripts/measure/README.md`.
 
 This is a **bare React Native CLI** app (0.87, new architecture) —
 not Expo. It lives in `apps/rn-sensor-dashboard`: run every command
@@ -90,7 +94,7 @@ app` in the CLI output), not a fixed sleep.
 - **The 5s reading-update interval must clean up on unmount and must
   not re-subscribe on every tick** — it previously leaked (stacked a
   new `setInterval` every update, uncleared). If frame rate degrades
-  the longer the app sits open, check `useLocalSensorFeed.ts`'s
+  the longer the app sits open, check `useLocalSensorFeed.ts`'s (in `packages/sensor-react`)
   `useEffect` first; its only dependency should be `enabled`, and it
   should return a `clearInterval` cleanup function.
 - **Physical iPhone:** `--udid` only matches simulators, so use
