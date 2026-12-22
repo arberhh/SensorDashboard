@@ -52,6 +52,8 @@ retries every 5s, as the RN app does.
   (`../../packages/sensor-core`), the package the RN app uses. Exact type-checks it from its
   `types/*.d.ts`, and bun links it file by file, so run `bun install` again after a file is
   added there.
+- **A silent socket is not noticed.** The React builds reconnect after 12s without a snapshot;
+  here LIVE stays connected until the socket reports an error.
 - **Random readings** come from `crypto.getRandomValues` (`Math.random` is unavailable in
   data sources); under the agent they repeat per launch seed.
 - **The sort bar stays pinned above the list**, as in RN. The compiler warns
