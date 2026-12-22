@@ -75,8 +75,8 @@ saving one recording took three minutes and a run of all three sessions about 14
 
 ### Putting the builds on a phone
 
-Release builds, signed with your team. Each command installs the build; for `PHONE_APPS`, copy
-the `.app` it leaves behind into one folder as `rn.app`, `exact.app` and `nitro.app`.
+Release builds, signed with your team. For `PHONE_APPS`, copy the `.app` each one leaves behind
+into one folder as `rn.app`, `exact.app` and `nitro.app`.
 
 ```sh
 # RN: the .app is in Xcode's DerivedData, under Build/Products/Release-iphoneos
@@ -84,10 +84,13 @@ the `.app` it leaves behind into one folder as `rn.app`, `exact.app` and `nitro.
   --extra-params "DEVELOPMENT_TEAM=<team id> CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates")
 # Exact: the .app is under target/clients/, in .../production/standalone
 (cd apps/exact-sensor-dashboard && DEVELOPMENT_TEAM=<team id> bun exact.mjs ios --release --device --run)
-# NitroUI: its CLI builds for the simulator only, so build the Xcode project
+# NitroUI: its CLI builds for the simulator only, so build the Xcode project, then install the
+# .app (the RN and Exact commands install theirs)
 (cd apps/nitro-sensor-dashboard && xcodebuild -project ios/NitroUI.xcodeproj -scheme NitroUI \
   -configuration Release -destination "platform=iOS,id=$PHONE_UDID" -derivedDataPath .nitro/build-device \
-  DEVELOPMENT_TEAM=<team id> -allowProvisioningUpdates build)
+  DEVELOPMENT_TEAM=<team id> -allowProvisioningUpdates build &&
+  xcrun devicectl device install app --device "$PHONE_UDID" \
+    .nitro/build-device/Build/Products/Release-iphoneos/NitroUI.app)
 ```
 
 - Exact can't create a provisioning profile. Make one first by building any Xcode project once
