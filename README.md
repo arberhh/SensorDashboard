@@ -23,11 +23,11 @@ land in the others.
 app, on release builds. The results, with charts and the raw rows, are in
 [`docs/measurements`](docs/measurements/README.md).
 
-On an iPhone 17 Pro (21 December, iOS 27.2.1, all three builds the same day), NitroUI
-delivered almost no frames late while scrolling or navigating, RN a few per run and Exact 8 to
-19 per run; all runs are in Apple's good band. To scroll, NitroUI used the least CPU (1.16 s)
-and RN the most (3.13 s). After scrolling, NitroUI and Exact used about 27 MB of memory and RN
-45 MB. Zipped without debug symbols, RN and NitroUI are about 4.5 MB and Exact 9.6 MB.
+On an iPhone 17 Pro (22 December, iOS 27.2.1, all three builds in one session), RN and NitroUI
+delivered almost no frames late while scrolling or navigating (0 to 6 per run) and Exact 8 to
+15 per run; all runs are in Apple's good band. To scroll, NitroUI used the least CPU (1.26 s)
+and RN the most (3.39 s). After scrolling, NitroUI and Exact used about 27 MB of memory and RN
+43 MB. Zipped without debug symbols, RN and NitroUI are about 4.5 MB and Exact 9.6 MB.
 
 On the simulator, NitroUI used the least CPU to scroll (1.32 s, against 2.12 s for Exact and
 2.44 s for RN, the swipe tool's share taken off) and the least memory (274 MB after scrolling,
