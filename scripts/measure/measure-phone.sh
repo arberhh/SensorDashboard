@@ -79,17 +79,21 @@ wait "$RECORDER" || true
 RECORDER=
 ad close >/dev/null
 
+# The three reads of the trace run side by side: one after another they took 22s.
+python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_SCROLL" "$T_NAV" >"$TRACE.scroll" & SCROLL=$!
+python3 "$HERE/sysmon.py" "$TRACE" "$PROCESS" "$T_IDLE" "$T_TOOL" "$T_SCROLL" "$T_NAV" >"$TRACE.cpu" & CPU=$!
+python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_NAV" "$T_END" >"$TRACE.nav" & NAV=$!
+wait "$SCROLL"; wait "$CPU"; wait "$NAV" # a read that failed stops the run here
+
 row() { # <file> <header> <values>
   [ -f "$1" ] || echo "app,run,$2" > "$1"
   echo "$APP,$RUN,$3" | tee -a "$1"
 }
 wall() { python3 -c "print(round($2 - $1, 2))"; }
 FRAMES=moving_s,hitches,hitch_ms,longest_hitch_ms,hitch_ms_per_s,fps_mean,fps_max
-row "$OUT" "scroll_wall_s,$FRAMES" \
-  "$(wall "$T_SCROLL" "$T_NAV"),$(python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_SCROLL" "$T_NAV")"
+row "$OUT" "scroll_wall_s,$FRAMES" "$(wall "$T_SCROLL" "$T_NAV"),$(cat "$TRACE.scroll")"
 row "${OUT%.csv}-cpu.csv" \
   idle_cpu_s,phone_tool_cpu_s,phone_scroll_cpu_s,phone_scroll_net_cpu_s,tool_wall_s,scroll_wall_s,mem_launch_mb,mem_scroll_mb \
-  "$(python3 "$HERE/sysmon.py" "$TRACE" "$PROCESS" "$T_IDLE" "$T_TOOL" "$T_SCROLL" "$T_NAV")"
-row "${OUT%.csv}-nav.csv" "nav_wall_s,$FRAMES" \
-  "$(wall "$T_NAV" "$T_END"),$(python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_NAV" "$T_END")"
+  "$(cat "$TRACE.cpu")"
+row "${OUT%.csv}-nav.csv" "nav_wall_s,$FRAMES" "$(wall "$T_NAV" "$T_END"),$(cat "$TRACE.nav")"
 rm -rf "$(dirname "$TRACE")"
