@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: measure-phone.sh <rn|exact|nitro> <run#> <results.csv>
 # One measured run of one app on a physical iPhone over USB: relaunch it, then
-# make one Instruments recording through 20s idle, 16 swipes that move nothing
+# make one Instruments recording through 20s idle, 8 swipes that move nothing
 # (the tool's own cost), the same scripted swipes as measure.sh down the list
 # and back up, and 16 screen changes. Appends one row to each of three files:
 # <results>.csv (frames while scrolling), <results>-cpu.csv (CPU and memory)
@@ -54,9 +54,10 @@ sleep 3 # the recording starts a moment after the prompt, and samples CPU once a
 
 T_IDLE=$(now); sleep "$IDLE_SECONDS"
 # Sideways swipes across the header move nothing in any app, so they cost
-# only agent-device's accessibility read: the tool's share to subtract.
+# only agent-device's accessibility read: the tool's share to subtract. Half as
+# many as the scroll has, to keep the run short; sysmon.py doubles their cost.
 T_TOOL=$(now)
-ad swipe 150 90 250 90 --count "$((SWIPES * 2))" --pause-ms "$PAUSE_MS" --no-post-gesture-stabilization >/dev/null
+ad swipe 150 90 250 90 --count "$SWIPES" --pause-ms "$PAUSE_MS" --no-post-gesture-stabilization >/dev/null
 sleep 3.5
 T_SCROLL=$(now)
 ad swipe 200 650 200 250 --count "$SWIPES" --pause-ms "$PAUSE_MS" --no-post-gesture-stabilization >/dev/null

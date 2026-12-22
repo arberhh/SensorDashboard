@@ -38,7 +38,7 @@ to `docs/measurements/` and draw it with `python3 scripts/measure/chart.py <resu
 
 The simulator can't report frames: Instruments' Hitches instrument refuses it ("Hitches is not
 supported on this platform") and it draws at 60 Hz with the Mac's GPU. `TARGET=phone` runs one
-session on a physical iPhone inside one Instruments recording: 20s idle, 16 swipes that move
+session on a physical iPhone inside one Instruments recording: 20s idle, 8 swipes that move
 nothing, 8 swipes down the list and 8 back up, then 8 times a tap that opens the first row's
 detail screen and a tap on the back button. Everything is 3.5s apart: agent-device's
 accessibility read blocks the app's main thread for about half a second on a phone, and at
@@ -48,7 +48,7 @@ against 0 to 2 once spaced).
 ```sh
 export PHONE_UDID=<udid>  # from: xcrun xctrace list devices
 export AGENT_DEVICE_IOS_TEAM_ID=<team id> AGENT_DEVICE_IOS_BUNDLE_ID=<any id you own>.runner
-TARGET=phone scripts/measure/run.sh 3  # about 5 minutes a run
+TARGET=phone scripts/measure/run.sh 3  # under 5 minutes a run
 ```
 
 Each run appends a row to three files: `results-phone-<time>.csv` (frames while scrolling),
@@ -87,10 +87,10 @@ The `…-cpu.csv` file:
 | Column | What it is |
 | --- | --- |
 | `idle_cpu_s` | CPU seconds the app used in 20s without input |
-| `phone_tool_cpu_s` | CPU seconds the app used during 16 sideways swipes that move nothing: agent-device's cost |
+| `phone_tool_cpu_s` | agent-device's cost for 16 swipes: twice the CPU seconds the app used during 8 sideways swipes that move nothing |
 | `phone_scroll_cpu_s` | CPU seconds the app used during the 16 swipes on the list, the tool's share included |
 | `phone_scroll_net_cpu_s` | `phone_scroll_cpu_s` less `phone_tool_cpu_s`. Noisy: the tool's share is the larger part |
-| `tool_wall_s`, `scroll_wall_s` | how long each set of swipes took; they should match |
+| `tool_wall_s`, `scroll_wall_s` | how long the swipes took, the tool's 8 counted twice; they should match |
 | `mem_launch_mb`, `mem_scroll_mb` | the app's memory footprint after launch and after the scroll |
 
 ## App size
