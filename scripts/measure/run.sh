@@ -6,15 +6,12 @@
 set -euo pipefail
 RUNS=${1:-3}; DIR=${2:-measure-output}
 HERE=$(cd "$(dirname "$0")" && pwd)
-# TARGET=phone records frames on the iPhone instead (about 5 minutes a run),
-# TARGET=phone-cpu its CPU and memory (about 3 minutes a run),
-# TARGET=phone-nav frames while opening the detail screen and going back.
+# TARGET=phone measures on the iPhone instead, about 5 minutes a run: frames
+# while scrolling, CPU and memory, and frames while navigating, in three files.
 case ${TARGET:-simulator} in
   simulator) MEASURE=measure.sh ;;
   phone) MEASURE=measure-phone.sh ;;
-  phone-cpu) MEASURE=measure-phone-cpu.sh ;;
-  phone-nav) MEASURE=measure-phone.sh; export SESSION=nav ;;
-  *) echo "TARGET is simulator, phone, phone-cpu or phone-nav" >&2; exit 1 ;;
+  *) echo "TARGET is simulator or phone" >&2; exit 1 ;;
 esac
 
 IDS="com.arberhh.sensordashboard com.arberhh.sensordashboard.exact com.arberhh.sensordashboard.nitro"
@@ -45,4 +42,6 @@ for run in $(seq 1 "$RUNS"); do
     "$HERE/$MEASURE" "$app" "$run" "$OUT"
   done
 done
-python3 "$HERE/summarize.py" "$OUT"
+for csv in "$OUT" "${OUT%.csv}-cpu.csv" "${OUT%.csv}-nav.csv"; do
+  [ ! -f "$csv" ] || python3 "$HERE/summarize.py" "$csv"
+done
