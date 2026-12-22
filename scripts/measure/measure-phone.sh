@@ -83,7 +83,12 @@ ad close >/dev/null
 python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_SCROLL" "$T_NAV" >"$TRACE.scroll" & SCROLL=$!
 python3 "$HERE/sysmon.py" "$TRACE" "$PROCESS" "$T_IDLE" "$T_TOOL" "$T_SCROLL" "$T_NAV" >"$TRACE.cpu" & CPU=$!
 python3 "$HERE/hitches.py" "$TRACE" "$PROCESS" "$T_NAV" "$T_END" >"$TRACE.nav" & NAV=$!
-wait "$SCROLL"; wait "$CPU"; wait "$NAV" # a read that failed stops the run here
+READ=ok
+wait "$SCROLL" || READ=failed; wait "$CPU" || READ=failed; wait "$NAV" || READ=failed
+if [ "$READ" = failed ]; then # no row for this run; the recording stays for a second try
+  echo "reading the trace failed; it is kept at $TRACE" >&2
+  exit 1
+fi
 
 row() { # <file> <header> <values>
   [ -f "$1" ] || echo "app,run,$2" > "$1"

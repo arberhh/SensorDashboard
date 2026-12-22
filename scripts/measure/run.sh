@@ -39,7 +39,8 @@ OUT=$DIR/results-${TARGET:-simulator}-$(date +%Y%m%d-%H%M%S).csv
 for run in $(seq 1 "$RUNS"); do
   for app in ${APPS:-rn exact nitro}; do
     [ -z "${PHONE_APPS:-}" ] || install_only "$app"
-    "$HERE/$MEASURE" "$app" "$run" "$OUT"
+    # One failed run leaves its row out; the session goes on.
+    "$HERE/$MEASURE" "$app" "$run" "$OUT" || echo "run $run of $app failed" >&2
   done
 done
 for csv in "$OUT" "${OUT%.csv}-cpu.csv" "${OUT%.csv}-nav.csv"; do
