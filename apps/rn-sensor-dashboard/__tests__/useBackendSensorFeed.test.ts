@@ -48,17 +48,21 @@ describe("useBackendSensorFeed", () => {
     expect(result.current.sensors).toEqual(snapshot);
   });
 
-  test.each(["not json", "null", '{"error":"nope"}', "[null]", '[{"id":1,"name":"no readings"}]'])(
-    "a malformed frame (%s) is ignored",
-    async (data) => {
-      const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
+  test.each([
+    "not json",
+    "null",
+    "[]",
+    '{"error":"nope"}',
+    "[null]",
+    '[{"id":1,"name":"no readings"}]',
+  ])("a malformed frame (%s) is ignored", async (data) => {
+    const { result } = await renderHook(() => useBackendSensorFeed(true, openFeedSocket));
 
-      await act(async () => latestSocket().onmessage?.({ data }));
+    await act(async () => latestSocket().onmessage?.({ data }));
 
-      expect(result.current.status).toBe("connecting");
-      expect(result.current.sensors).toBe(initialSensors);
-    },
-  );
+    expect(result.current.status).toBe("connecting");
+    expect(result.current.sensors).toBe(initialSensors);
+  });
 
   test("a closed socket sets 'error', keeps the sensors and reconnects after 5s", async () => {
     jest.useFakeTimers();
