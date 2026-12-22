@@ -68,7 +68,13 @@ A behaviour change in one build should land in the others. This is the shared be
   `scripts/measure/README.md`. An in-app profiler can't compare two stacks.
 - The swipe tool (agent-device) reads the app's whole accessibility tree before every swipe, on
   the app's main thread. On the simulator subtract it (`tool_cpu_s`); on a phone keep swipes
-  3.5s apart. Never compare frames from rapid swipes.
+  and taps 3.5s apart. Never compare frames from rapid swipes: shorter pauses were tried and
+  changed the result.
+- On a phone, `TARGET=phone` makes one recording per run and writes three files: frames while
+  scrolling, CPU and memory, and frames while navigating. About 5 minutes a run. Results from
+  before 2026-12-22 used a heavier recording, so don't compare navigation frames across the two.
+- A dated section in `docs/measurements/README.md` per session, with its CSVs and charts, and
+  the summary in the root README taken from the latest one.
 - Report the median with the range, the device, and what was not measured.
 
 ## Git and PRs
@@ -101,6 +107,10 @@ checklist are in the `commit-convention`, `label-pr` and `verify-pr-testplan` sk
 - The measurement runner is a sideloaded app too, so it takes one of a free account's three
   slots. Two builds fit beside it; `APPS` in `scripts/measure/run.sh` picks them, or
   `PHONE_APPS` installs one build at a time.
+- A free account's signing lasts 7 days, and each stack is put on a phone its own way. The
+  commands and what to do when a phone run fails are in `scripts/measure/README.md`.
+- A phone session needs the phone on USB, unlocked, with Auto-Lock off. It takes the owner's
+  phone for its whole length, so say how long before starting one.
 
 ## The React Native build (`apps/rn-sensor-dashboard`)
 

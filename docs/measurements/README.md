@@ -4,6 +4,80 @@ Results from `scripts/measure` (see its README for the method and what each colu
 All runs use release builds and LOCAL mode, alternating the apps. Values are the median, with
 the lowest and highest run in brackets.
 
+## 2026-12-22, iPhone 17 Pro: RN, Exact and NitroUI
+
+The first session with the faster method: one Instruments recording per run covers the idle
+wait, the swipes, and the screen changes, and it holds only the Hitches, Display and Activity
+Monitor instruments (see `scripts/measure/README.md`). The same phone (iOS 27.2.1), the same
+three builds as on 2026-12-21, 3 runs per app, alternating, one build on the phone at a time.
+The session took 43 minutes; the one of 2026-12-21 took 110.
+
+### Frames while scrolling
+
+![RN, Exact and NitroUI scrolling on an iPhone 17 Pro](2026-12-22-phone.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| Late frames during 16 swipes | 0 (0–0) | 14 (11–15) | 1 (0–2) |
+| Hitch time per second of movement | 0 ms/s (0–0) | 2.0 ms/s (1.6–2.2) | 0.2 ms/s (0–0.5) |
+| Longest hitch | none | 12.5 ms (8.3–16.7) | 12.5 ms (0–16.7) |
+| Peak frames per second | 113 (113–114) | 110 (110–111) | 112 (111–114) |
+
+Raw rows: [2026-12-22-phone.csv](2026-12-22-phone.csv).
+
+- **RN delivered no frame late, NitroUI 0 to 2 per run, Exact 11 to 15.** All runs are in
+  Apple's good band (under 5 ms/s).
+
+### CPU and memory
+
+![CPU and memory of RN, Exact and NitroUI on an iPhone 17 Pro](2026-12-22-phone-cpu.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| CPU during 16 swipes, less the tool's share | 3.39 s (3.08–3.41) | 1.54 s (1.48–1.60) | 1.26 s (1.14–1.31) |
+| CPU during 16 swipes, the tool included | 6.85 s (6.70–7.12) | 4.76 s (4.73–4.79) | 4.89 s (4.84–4.99) |
+| The tool's share (twice 8 swipes that move nothing) | 3.62 s (3.46–3.70) | 3.19 s (3.16–3.31) | 3.68 s (3.63–3.70) |
+| CPU over 20 s idle | 0.10 s (0.10–0.10) | 0.15 s (0.14–0.15) | 0.07 s (0.07–0.07) |
+| Memory after launch | 29.5 MB (29.4–29.7) | 24.5 MB (24.4–24.7) | 21.4 MB (21.0–21.6) |
+| Memory after scroll | 43.3 MB (43.1–43.5) | 27.4 MB (27.2–28.1) | 27.3 MB (26.7–27.3) |
+
+Raw rows: [2026-12-22-phone-cpu.csv](2026-12-22-phone-cpu.csv).
+
+- **Scrolling:** NitroUI used the least CPU of its own and RN the most, more than twice the
+  other two. With the tool included, Exact is just under NitroUI (4.76 s and 4.89 s).
+- **RN's runs are further apart than on 2026-12-21**, 3.08 to 3.41 s against 3.06 to 3.14 s.
+  The tool's share now comes from 8 swipes and is doubled, but that is not all of it: with the
+  tool included they are further apart too (0.42 s against 0.14 s). The cause is not known.
+- **Memory:** NitroUI and Exact end within 0.1 MB of each other; RN uses 16 MB more.
+- **Idle:** all under 1% of one core.
+
+### Navigation
+
+![RN, Exact and NitroUI navigating on an iPhone 17 Pro](2026-12-22-phone-nav.svg)
+
+| Metric | RN | Exact | NitroUI |
+| --- | --- | --- | --- |
+| Late frames during 16 transitions | 3 (1–6) | 9 (8–11) | 1 (0–1) |
+| Hitch time per second of movement | 0.9 ms/s (0.1–1.6) | 1.8 ms/s (1.8–2.3) | 0.2 ms/s (0–0.3) |
+| Longest hitch | 16.7 ms (8.3–33.3) | 58.3 ms (16.7–91.7) | 12.5 ms (0–16.7) |
+
+Raw rows: [2026-12-22-phone-nav.csv](2026-12-22-phone-nav.csv).
+
+- **NitroUI delivered at most one frame late per run, RN 1 to 6, Exact 8 to 11.** All runs are
+  in Apple's good band.
+- **Exact has a long hitch in two of three runs** (58 and 92 ms), as in the runs before.
+
+### Against 2026-12-21
+
+The order of the apps is the same for scroll CPU, idle CPU, memory and late frames while
+navigating. RN and NitroUI swap on late frames while scrolling (2 and 0 then, 0 and 1 now), a
+difference too small for three runs to settle; Exact has the most in both. Scroll CPU, memory
+and idle CPU are within 0.3 s and 1.5 MB of that session. Exact delivered fewer frames late
+while navigating (9 against 15), and a second session the same day gave 11. The recording is
+lighter than the Animation Hitches template and the navigation now follows the scroll in the
+same launch, so navigation frames are not comparable across the two methods. The app sizes are
+those of 2026-12-21: the builds are the same.
+
 ## 2026-12-21, iPhone 17 Pro: RN, Exact and NitroUI
 
 All three builds through every phone session on one day: frames while scrolling, CPU and

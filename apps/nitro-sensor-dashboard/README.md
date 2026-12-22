@@ -16,7 +16,7 @@ Built and tested against NitroUI `0.3.0`, pinned exactly in `package.json`. It w
 Needs Bun 1.4.2 and, for iOS, an Apple Silicon Mac with Xcode 27.
 
 ```sh
-bun install    # links ../../packages/sensor-core and prepares the native projects
+bun install    # links the shared packages in ../../packages and prepares the native projects
 ```
 
 ## Run
@@ -28,6 +28,9 @@ bun run ios --device <simulator UDID>             # first build compiles Hermes:
 bun run ios --device <simulator UDID> --release   # the build to measure
 bun run start                                     # dev server with Fast Refresh
 ```
+
+The CLI builds for the simulator only. For a phone, build `ios/NitroUI.xcodeproj` with
+`xcodebuild`; the command is in `../../scripts/measure/README.md`.
 
 LIVE needs the backend: `cargo run` in `../../server`. Without it LIVE shows the error and
 retries every 5s, as the RN app does.
