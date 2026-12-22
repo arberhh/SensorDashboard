@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use sensor_server::{
     router,
-    sensors::{apply_tick, generate_sensors},
+    sensors::{apply_tick, seed_sensors},
     state::AppState,
 };
 use tokio::time::MissedTickBehavior;
@@ -10,7 +10,6 @@ use tracing_subscriber::{EnvFilter, filter::LevelFilter};
 
 // Same port as the app's src/config.ts.
 const ADDR: &str = "127.0.0.1:3000";
-const SENSOR_COUNT: u32 = 500;
 // Same cadence as the app's local feed.
 const TICK_INTERVAL: Duration = Duration::from_secs(5);
 
@@ -22,7 +21,7 @@ async fn main() {
         .from_env_lossy();
     tracing_subscriber::fmt().with_env_filter(filter).init();
 
-    let state = AppState::new(generate_sensors(SENSOR_COUNT));
+    let state = AppState::new(seed_sensors().expect("the seed is not a sensor array"));
     tokio::spawn(tick(state.clone()));
 
     let listener = tokio::net::TcpListener::bind(ADDR)
