@@ -2,7 +2,8 @@
 Reads an Activity Monitor trace and prints, for one process:
 idle_cpu_s,phone_tool_cpu_s,phone_scroll_cpu_s,phone_scroll_net_cpu_s,tool_wall_s,scroll_wall_s,mem_launch_mb,mem_scroll_mb
 The four times are epoch seconds: the start of the idle wait, of the swipes
-that move nothing, of the scroll, and the end of the scroll.
+that move nothing, of the scroll, and the end of the scroll. The swipes that
+move nothing are half as many as the scroll's, so their CPU and time are doubled.
 """
 import re
 import subprocess
@@ -50,9 +51,9 @@ def at(time):
 
 
 idle = at(t_tool)[1] - at(t_idle)[1]
-tool = at(t_scroll)[1] - at(t_tool)[1]
+tool = 2 * (at(t_scroll)[1] - at(t_tool)[1])
 scroll = at(t_end)[1] - at(t_scroll)[1]
 print(
-    f"{idle:.2f},{tool:.2f},{scroll:.2f},{scroll - tool:.2f},{t_scroll - t_tool:.2f},"
+    f"{idle:.2f},{tool:.2f},{scroll:.2f},{scroll - tool:.2f},{2 * (t_scroll - t_tool):.2f},"
     f"{t_end - t_scroll:.2f},{at(t_idle)[2]:.1f},{at(t_end)[2]:.1f}"
 )

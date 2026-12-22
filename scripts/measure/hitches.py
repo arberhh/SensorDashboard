@@ -1,22 +1,32 @@
-"""usage: hitches.py <trace> <process name>
-Reads an Animation Hitches trace and prints, for one process:
+"""usage: hitches.py <trace> <process name> <t_start> <t_end>
+Reads the Hitches and Display instruments of a trace and prints, for one
+process and for the part of the recording between the two times (epoch seconds):
 moving_s,hitches,hitch_ms,longest_hitch_ms,hitch_ms_per_s,fps_mean,fps_max
 """
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime
 
 trace, process = sys.argv[1], sys.argv[2]
+t_start, t_end = float(sys.argv[3]), float(sys.argv[4])
+
+
+def export(*args):
+    return ET.fromstring(subprocess.run(
+        ["xcrun", "xctrace", "export", "--input", trace, *args],
+        capture_output=True, text=True, check=True,
+    ).stdout)
+
+
+# Rows carry nanoseconds since the recording started.
+recording = datetime.fromisoformat(export("--toc").find(".//start-date").text).timestamp()
 
 
 def table(schema):
-    xpath = f'/trace-toc/run[@number="1"]/data/table[@schema="{schema}"]'
-    out = subprocess.run(
-        ["xcrun", "xctrace", "export", "--input", trace, "--xpath", xpath],
-        capture_output=True, text=True, check=True,
-    ).stdout
-    root = ET.fromstring(out)
+    """The rows of a table that start between the two times."""
+    root = export("--xpath", f'/trace-toc/run[@number="1"]/data/table[@schema="{schema}"]')
     columns = [col.findtext("mnemonic") for col in root.iter("col")]
     # xctrace writes a repeated value once and points back at it with ref=.
     seen = {}
@@ -29,7 +39,8 @@ def table(schema):
             elif "id" in cell.attrib:
                 seen[cell.attrib["id"]] = cell
             values[column] = cell
-        rows.append(values)
+        if t_start <= recording + int(values["start"].text) / 1e9 < t_end:
+            rows.append(values)
     return rows
 
 
