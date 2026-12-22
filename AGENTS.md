@@ -98,7 +98,8 @@ checklist are in the `commit-convention`, `label-pr` and `verify-pr-testplan` sk
 - Measurements so far are on an iPhone 17 Pro, simulator and phone. Pass your own with
   `SIM_UDID` and `PHONE_UDID`.
 - The measurement runner is a sideloaded app too, so it takes one of a free account's three
-  slots. Two builds fit beside it; `APPS` in `scripts/measure/run.sh` picks them.
+  slots. Two builds fit beside it; `APPS` in `scripts/measure/run.sh` picks them, or
+  `PHONE_APPS` installs one build at a time.
 
 ## The React Native build (`apps/rn-sensor-dashboard`)
 

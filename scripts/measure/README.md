@@ -51,9 +51,10 @@ TARGET=phone scripts/measure/run.sh 3  # about 5 minutes a run: saving a trace i
 
 - The phone must be on USB and unlocked. Over Wi-Fi the recording drops after a second.
 - agent-device installs its own runner app, signed with that team. On a free account it takes
-  one of the three sideload slots, so only two builds fit beside it: pick them with `APPS`.
-- The NitroUI build has not been on a phone yet. Its process name in the scripts (`NitroUI`)
-  comes from the Xcode target and is not checked against a trace.
+  one of the three sideload slots, so at most two builds fit beside it: pick them with `APPS`.
+  Or put the signed builds in one folder as `rn.app`, `exact.app` and `nitro.app` and pass
+  `PHONE_APPS=<folder>`: before each run, `run.sh` removes the builds from the phone, installs
+  the one it measures and launches it once.
 - If agent-device ran before those variables were set, run `agent-device daemon stop` first:
   the running daemon keeps the old signing.
 - Install release builds on the phone first (`run-ios --mode Release --device "<name>"`,
@@ -90,6 +91,19 @@ TARGET=phone-cpu scripts/measure/run.sh 3  # about 3 minutes a run
 | `mem_launch_mb`, `mem_scroll_mb` | the app's memory footprint after launch and after the scroll |
 
 Frames and CPU are separate runs, so the CPU recording can't disturb the frame numbers.
+
+## App size
+
+`app-size.py` takes the built `.app` of each build and prints its size as built, with local
+symbols stripped from every binary (`strip -x`), and stripped then zipped. It strips a copy, so
+the build itself stays signed.
+
+```sh
+python3 scripts/measure/app-size.py rn=<path>/SensorDashboard.app exact=<path>.app nitro=<path>/NitroUI.app
+```
+
+Zipped is closer to a download than the size as built, but it is not the App Store size: the
+store thins and compresses the app its own way.
 
 ## What this does not measure
 
