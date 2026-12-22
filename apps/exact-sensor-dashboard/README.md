@@ -2,7 +2,7 @@
 
 The bare RN app in `../rn-sensor-dashboard` rebuilt in [Expo Exact](https://github.com/expo/exact): the
 same two screens, 500-sensor seed, LOCAL/LIVE feed, TYPE filter and TREND/NAME sorts. It is
-here so both apps can be measured side by side.
+here so the builds can be measured side by side.
 
 Exact isn't React Native: the view is Contract (`app.contract`), the data module TypeScript
 (`app.ts`, run on Hermes), the brand colours `app.forma`. No React, FlashList or React
@@ -27,7 +27,11 @@ bun install                                                  # links ../../packa
 bun exact.mjs test web                       # app.test.contract
 bun exact.mjs web                            # dev loop in the browser
 EXACT_SIM=<udid> bun exact.mjs ios --run     # iOS Simulator; first build 10-15 min
+DEVELOPMENT_TEAM=<team id> bun exact.mjs ios --release --device --run   # a phone
 ```
+
+Exact can't create a provisioning profile for the phone; `../../scripts/measure/README.md` has
+the way around it.
 
 LIVE needs the backend: `cargo run` in `../../server`. Without it LIVE shows the error and
 retries every 5s, as the RN app does.
@@ -57,4 +61,4 @@ retries every 5s, as the RN app does.
 - **The sort bar stays pinned above the list**, as in RN. The compiler warns
   (`lower-list-beside-fixed`) because iOS lists usually scroll under a pinned bar.
 - Bundle id `com.arberhh.sensordashboard.exact` and display name "Exact SensorDashboard", so
-  it installs beside the RN app ("RN SensorDashboard").
+  it installs beside the other builds.
