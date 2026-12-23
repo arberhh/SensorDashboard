@@ -15,4 +15,5 @@ for metric in metrics:
         cell = f"{statistics.median(values):.2f} ({min(values):.2f}-{max(values):.2f})"
         line += f"{cell:>28}"
     print(line)
-print(f"\n{len(rows) // len(apps)} runs per app, from {sys.argv[1]}")
+counts = ", ".join(f"{app} {sum(row['app'] == app for row in rows)}" for app in apps)
+print(f"\nRuns: {counts}, from {sys.argv[1]}")

@@ -56,6 +56,17 @@ test "a row opens its detail"
   expect text "detail-name" == "Cleanroom Suite 2"
   expect text "similar-count" == "271"
 
+// 15 sensors share the last name. 2 is the first of them in the feed and the last by
+// trend, below the rows the list draws.
+test "the detail sort breaks name ties in feed order, whatever the sort before it"
+  tap "sensor-row-1"
+  clock settle
+  tap "similar-trend-desc"
+  clock data
+  tap "similar-name-desc"
+  clock data
+  expect tree has "similar-row-2"
+
 test "the header toggle switches to the live feed"
   tap "feed-mode-toggle"
   expect state mode == "live"

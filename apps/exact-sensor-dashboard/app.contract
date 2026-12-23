@@ -226,6 +226,7 @@ component SensorDetail
   mutation similarRanked as shape Ranks queue
   derive ranks = ranksOf(sortField, sortSeq, similarRanked)
   // Same as the home sort: captured at press time, pressing the active chip clears it.
+  // Sorted from feed order, not the order on screen, so equal names tie as in the React builds.
   action pressSort(field: string, dir: string, type: string, id: number)
     if sortField == field and sortDir == dir
       sortField = ""
@@ -233,7 +234,7 @@ component SensorDetail
     else
       sortField = field
       sortDir = dir
-      send similarRanked = rankSorted(orderByRanks(sensors.filter(c => c.type == type and c.id != id), ranks), field, dir, sortSeq + 1)
+      send similarRanked = rankSorted(sensors.filter(c => c.type == type and c.id != id), field, dir, sortSeq + 1)
       sortSeq = sortSeq + 1
   view
     match first(sensors.filter(s => s.id.toString() == routeId))
@@ -295,7 +296,7 @@ component SimilarRow
   props
     sensor: Sensor
   view
-    column padding="8px 8px 0px 8px"
+    column testId=`similar-row-${sensor.id}` padding="8px 8px 0px 8px"
       row align-items="center" gap=8 padding=16 border-radius=12 background-color="surface"
         text locationIcon(sensor.name) font-size="1.25rem"
         column flex=1 gap=4 min-width=0
