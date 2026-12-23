@@ -34,3 +34,54 @@ used about 27 MB of memory and RN 43 MB. Zipped without debug symbols, RN and Ni
 On the simulator, NitroUI used the least CPU to scroll (1.32 s, against 2.12 s for Exact and
 2.44 s for RN, the swipe tool's share taken off) and the least memory (274 MB after scrolling,
 against about 300 MB).
+
+## How it works
+
+Top to bottom: the shared code, the builds that import it, and what every build does with the
+readings.
+
+```mermaid
+flowchart TB
+  subgraph Shared["Shared packages"]
+    direction LR
+    Core["sensor-core<br/>500 seed sensors,<br/>sort, filter, reading maths"]
+    React["sensor-react<br/>feed hooks,<br/>screen logic, theme"]
+  end
+
+  subgraph Builds["Builds"]
+    direction LR
+    RN["React Native"]
+    Nitro["NitroUI"]
+    Exact["Expo Exact"]
+  end
+
+  Server["server (Rust)<br/>new readings every 5 s"]
+
+  subgraph App["What every build does"]
+    direction TB
+    Toggle{"Header toggle"}
+    Local["LOCAL<br/>the app draws<br/>new readings every 5 s"]
+    Live["LIVE<br/>follows the server,<br/>retries every 5 s if it drops"]
+    Feed["One feed<br/>for both screens"]
+    Home["Home<br/>500 rows, TYPE filter,<br/>TREND/NAME sort"]
+    Detail["Detail<br/>one sensor and<br/>the similar ones"]
+  end
+
+  Measure["scripts/measure<br/>frames, CPU, memory, size"]
+
+  Core --> React
+  React --> RN
+  React --> Nitro
+  Core --> RN
+  Core --> Nitro
+  Core --> Exact
+  Core -. "the same seed" .-> Server
+  Builds --> Toggle
+  Toggle --> Local --> Feed
+  Toggle --> Live --> Feed
+  Server -- "WebSocket /ws<br/>all 500 sensors" --> Live
+  Feed --> Home
+  Feed --> Detail
+  Home -- "tap a row" --> Detail
+  Measure -. "from outside the app" .-> Builds
+```
