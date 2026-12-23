@@ -72,6 +72,8 @@ flowchart TB
   Core --> React
   React --> RN
   React --> Nitro
+  Core --> RN
+  Core --> Nitro
   Core --> Exact
   Core -. "the same seed" .-> Server
   Builds --> Toggle
